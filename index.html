@@ -11,12 +11,13 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="config.js"></script>
 </head>
-<body>
+<body data-page="inicio">
+
 
   <!-- ===== Encabezado ===== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="brand" aria-label="Inicio">
+      <a href="index.html" class="brand" aria-label="Inicio">
         <span class="brand__logo" data-logo></span>
         <span class="brand__name" data-bind="marca.nombre"></span>
       </a>
@@ -24,11 +25,12 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav" id="nav">
-        <a href="#propiedades">Propiedades</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#diferencia">Tours 3D</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto" class="btn btn--small">Contacto</a>
+        <a href="index.html" data-nav="inicio">Inicio</a>
+        <a href="propiedades.html" data-nav="propiedades">Propiedades</a>
+        <a href="servicios.html" data-nav="servicios">Servicios</a>
+        <a href="tours-3d.html" data-nav="tours">Tours 3D</a>
+        <a href="nosotros.html" data-nav="nosotros">Nosotros</a>
+        <a href="contacto.html" data-nav="contacto" class="btn btn--small">Contacto</a>
       </nav>
     </div>
   </header>
@@ -41,8 +43,8 @@
       <h1 data-bind="hero.titulo"></h1>
       <p class="hero__sub" data-bind="hero.subtitulo"></p>
       <div class="hero__actions">
-        <a href="#propiedades" class="btn" data-bind="hero.botonPrincipal"></a>
-        <a href="#contacto" class="btn btn--ghost" data-bind="hero.botonSecundario"></a>
+        <a href="propiedades.html" class="btn" data-bind="hero.botonPrincipal"></a>
+        <a href="contacto.html" class="btn btn--ghost" data-bind="hero.botonSecundario"></a>
       </div>
       <ul class="hero__badges">
         <li><strong>3D</strong> Tours virtuales</li>
@@ -81,7 +83,7 @@
           <li><strong>Fotografía profesional:</strong> imágenes luminosas, bien encuadradas y editadas.</li>
           <li><strong>Menos visitas inútiles:</strong> llegan interesados que ya conocen la propiedad.</li>
         </ul>
-        <a href="#contacto" class="btn">Quiero escanear mi propiedad</a>
+        <a href="contacto.html" class="btn">Quiero escanear mi propiedad</a>
       </div>
       <div class="stats">
         <div class="stat"><span class="stat__num">24/7</span><span>visitas virtuales, sin coordinar horarios</span></div>
@@ -92,85 +94,12 @@
     </div>
   </section>
 
-  <!-- ===== Servicios ===== -->
-  <section class="section" id="servicios">
+  <!-- ===== Llamado a la acción ===== -->
+  <section class="section section--light cta-band">
     <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">Servicios</p>
-        <h2>Gestión inmobiliaria integral</h2>
-        <p class="lead">Desde vender o arrendar hasta ampliar, mejorar o reparar tu propiedad.</p>
-      </div>
-      <h3 class="sub">Corretaje de propiedades</h3>
-      <div class="grid grid--3" id="svc-corretaje"></div>
-      <h3 class="sub">Ingeniería y construcción</h3>
-      <div class="grid grid--3" id="svc-ingenieria"></div>
-    </div>
-  </section>
-
-  <!-- ===== Proceso ===== -->
-  <section class="section section--light">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">Cómo trabajamos</p>
-        <h2>Así publicamos tu propiedad</h2>
-      </div>
-      <ol class="steps">
-        <li><span>1</span><h4>Visita y evaluación</h4><p>Conocemos la propiedad y te damos una valorización y recomendaciones de mejora.</p></li>
-        <li><span>2</span><h4>Escaneo 3D y fotos</h4><p>Capturamos el tour virtual y la sesión fotográfica profesional.</p></li>
-        <li><span>3</span><h4>Mejoras opcionales</h4><p>Si conviene, ejecutamos arreglos o remodelaciones antes de publicar.</p></li>
-        <li><span>4</span><h4>Publicación y cierre</h4><p>Difundimos, filtramos interesados y te acompañamos hasta la firma.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===== Nosotros ===== -->
-  <section class="section" id="nosotros">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Nosotros</p>
-        <h2>Quiénes somos</h2>
-        <p class="lead" data-bind="nosotros.resumen"></p>
-        <ul class="values" id="values"></ul>
-      </div>
-      <div class="mv">
-        <div class="mv__card"><h3>Misión</h3><p data-bind="nosotros.mision"></p></div>
-        <div class="mv__card"><h3>Visión</h3><p data-bind="nosotros.vision"></p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Contacto ===== -->
-  <section class="section section--dark" id="contacto">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Contacto</p>
-        <h2>Conversemos sobre tu propiedad</h2>
-        <p class="lead">¿Quieres vender, arrendar, escanear en 3D o mejorar tu propiedad? Escríbenos.</p>
-        <ul class="contact-list">
-          <li>📞 <a data-tel></a></li>
-          <li>✉️ <a data-mail></a></li>
-          <li>📍 <span data-bind="contacto.direccion"></span></li>
-          <li>🕘 <span data-bind="contacto.horario"></span></li>
-        </ul>
-      </div>
-      <form class="form" id="contact-form">
-        <div class="form__row">
-          <label>Nombre<input name="nombre" required /></label>
-          <label>Teléfono<input name="telefono" type="tel" /></label>
-        </div>
-        <label>Correo<input name="email" type="email" required /></label>
-        <label>Me interesa
-          <select name="interes">
-            <option>Comprar o arrendar</option>
-            <option>Vender o arrendar mi propiedad</option>
-            <option>Escaneo 3D y fotografía</option>
-            <option>Ampliación, mejora o reparación</option>
-          </select>
-        </label>
-        <label>Mensaje<textarea name="mensaje" rows="4"></textarea></label>
-        <button class="btn" type="submit">Enviar por WhatsApp</button>
-        <p class="form__note">El formulario abre WhatsApp con tu mensaje. Más adelante se puede conectar a un correo o CRM.</p>
-      </form>
+      <h2>¿Quieres vender, arrendar o mejorar tu propiedad?</h2>
+      <p class="lead">Conversemos. Te asesoramos en todo el proceso.</p>
+      <a href="contacto.html" class="btn">Contáctanos</a>
     </div>
   </section>
 

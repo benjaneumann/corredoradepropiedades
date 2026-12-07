@@ -9,7 +9,11 @@
   /* Colores y título */
   const root = document.documentElement.style;
   Object.entries(S.colores).forEach(([k, v]) => root.setProperty(`--${k}`, v));
-  document.title = `${S.marca.nombre} | ${S.marca.eslogan}`;
+  const pageTitle = document.body.dataset.page === "inicio" ? S.marca.eslogan : document.title;
+  document.title = `${pageTitle} | ${S.marca.nombre}`;
+
+  /* Marca la opción del menú de la página actual */
+  $$(`[data-nav="${document.body.dataset.page}"]`).forEach((a) => { a.classList.add("is-current"); a.setAttribute("aria-current", "page"); });
 
   /* Textos simples */
   $$("[data-bind]").forEach((el) => (el.textContent = get(el.dataset.bind)));
@@ -27,12 +31,15 @@
   document.addEventListener("error", (e) => { const t = e.target; if (t.tagName === "IMG" && t.src !== FALLBACK) t.src = FALLBACK; }, true);
 
   /* Portada */
-  $("[data-hero-bg]").style.backgroundImage = `url('${S.hero.imagen}')`;
+  const heroBg = $("[data-hero-bg]");
+  if (heroBg) heroBg.style.backgroundImage = `url('${S.hero.imagen}')`;
 
   /* Contacto */
   const c = S.contacto;
-  const tel = $("[data-tel]"); tel.textContent = c.telefono; tel.href = `tel:${c.telefono.replace(/\s/g, "")}`;
-  const mail = $("[data-mail]"); mail.textContent = c.email; mail.href = `mailto:${c.email}`;
+  const tel = $("[data-tel]");
+  if (tel) { tel.textContent = c.telefono; tel.href = `tel:${c.telefono.replace(/\s/g, "")}`; }
+  const mail = $("[data-mail]");
+  if (mail) { mail.textContent = c.email; mail.href = `mailto:${c.email}`; }
   const waLink = (msg) => `https://wa.me/${c.whatsapp}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
   $("#wa-float").href = waLink(`Hola, quiero información sobre ${S.marca.nombre}.`);
   $("#social").innerHTML = Object.entries(c.redes)
@@ -41,9 +48,9 @@
 
   /* Servicios y valores */
   const svcCard = (s) => `<article class="card card--svc"><div class="card__icon">${s.icono}</div><h4>${esc(s.titulo)}</h4><p>${esc(s.texto)}</p></article>`;
-  $("#svc-corretaje").innerHTML = S.servicios.corretaje.map(svcCard).join("");
-  $("#svc-ingenieria").innerHTML = S.servicios.ingenieria.map(svcCard).join("");
-  $("#values").innerHTML = S.nosotros.valores.map((v) => `<li>${esc(v)}</li>`).join("");
+  if ($("#svc-corretaje")) $("#svc-corretaje").innerHTML = S.servicios.corretaje.map(svcCard).join("");
+  if ($("#svc-ingenieria")) $("#svc-ingenieria").innerHTML = S.servicios.ingenieria.map(svcCard).join("");
+  if ($("#values")) $("#values").innerHTML = S.nosotros.valores.map((v) => `<li>${esc(v)}</li>`).join("");
 
   /* Propiedades */
   const feats = (p) => [
@@ -70,7 +77,7 @@
     </article>`;
 
   const grid = $("#props-grid");
-  grid.innerHTML = S.propiedades.map(propCard).join("");
+  if (grid) grid.innerHTML = S.propiedades.map(propCard).join("");
 
   $$(".chip").forEach((b) => b.addEventListener("click", () => {
     $$(".chip").forEach((x) => x.classList.remove("is-active"));
@@ -109,7 +116,7 @@
         <aside class="ficha__cta">
           <p class="ficha__price">${esc(p.precio)}</p>
           <a class="btn" target="_blank" rel="noopener" href="${waLink(`Hola, me interesa la propiedad "${p.titulo}" (${p.id}).`)}">Consultar por WhatsApp</a>
-          <a class="btn btn--ghost-dark" href="#contacto" data-close>Agendar visita</a>
+          <a class="btn btn--ghost-dark" href="contacto.html">Agendar visita</a>
         </aside>
       </div>`;
     if (!p.tour3d) switchTab("fotos");
@@ -126,8 +133,8 @@
     $$("[data-pane]", modal).forEach((p) => (p.hidden = p.dataset.pane !== t));
   }
 
-  grid.addEventListener("click", (e) => { const c = e.target.closest(".card--prop"); if (c) openProp(c.dataset.id); });
-  grid.addEventListener("keydown", (e) => { if (e.key === "Enter") { const c = e.target.closest(".card--prop"); if (c) openProp(c.dataset.id); } });
+  grid?.addEventListener("click", (e) => { const c = e.target.closest(".card--prop"); if (c) openProp(c.dataset.id); });
+  grid?.addEventListener("keydown", (e) => { if (e.key === "Enter") { const c = e.target.closest(".card--prop"); if (c) openProp(c.dataset.id); } });
   modal.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) closeModal();
     const tab = e.target.closest("[data-tab]"); if (tab) switchTab(tab.dataset.tab);
@@ -158,7 +165,7 @@
   addEventListener("scroll", onScroll); onScroll();
 
   /* Formulario → WhatsApp */
-  $("#contact-form").addEventListener("submit", (e) => {
+  $("#contact-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
     const msg = `Hola, soy ${d.nombre}.\nMe interesa: ${d.interes}\n${d.mensaje || ""}\nCorreo: ${d.email}${d.telefono ? `\nTeléfono: ${d.telefono}` : ""}`;

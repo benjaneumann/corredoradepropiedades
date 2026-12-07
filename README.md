@@ -18,7 +18,15 @@ También sirven Kuula, CloudPano u otros que entreguen un enlace para insertar (
 La primera propiedad usa un tour público de demostración de Matterport solo como ejemplo.
 
 ## Archivos
-- `index.html` estructura de la página
+Cada opción del menú es una página propia:
+- `index.html` Inicio (portada, propiedades destacadas, diferenciación)
+- `propiedades.html` Propiedades con filtros y ficha (tour 3D + fotos)
+- `servicios.html` Servicios de corretaje e ingeniería, y cómo trabajamos
+- `tours-3d.html` Tours 3D y fotografía profesional
+- `nosotros.html` Quiénes somos, misión, visión y valores
+- `contacto.html` Datos de contacto y formulario a WhatsApp
+
+Otros archivos:
 - `styles.css` diseño
 - `app.js` funcionamiento (filtros, ficha, galería, formulario a WhatsApp)
 - `config.js` contenidos editables
