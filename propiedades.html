@@ -3,93 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Propiedades</title>
-  <meta name="description" content="Corretaje de propiedades con tours virtuales 3D, fotografía profesional y soluciones de construcción." />
+  <title>Propiedades | NEUMANN Gestión Inmobiliaria</title>
+  <meta name="description" content="Propiedades en venta y arriendo en Concepción, Talcahuano, San Pedro de la Paz y Chiguayante." />
+  <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="config.js"></script>
 </head>
 <body data-page="propiedades">
+  <div data-include="header"></div>
 
-
-  <!-- ===== Encabezado ===== -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="index.html" class="brand" aria-label="Inicio">
-        <span class="brand__logo" data-logo></span>
-        <span class="brand__name" data-bind="marca.nombre"></span>
-      </a>
-      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="nav">
-        <a href="index.html" data-nav="inicio">Inicio</a>
-        <a href="propiedades.html" data-nav="propiedades">Propiedades</a>
-        <a href="servicios.html" data-nav="servicios">Servicios</a>
-        <a href="tours-3d.html" data-nav="tours">Tours 3D</a>
-        <a href="nosotros.html" data-nav="nosotros">Nosotros</a>
-        <a href="contacto.html" data-nav="contacto" class="btn btn--small">Contacto</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===== Encabezado de página ===== -->
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">Propiedades</p>
-      <h1>Recórrelas en 3D desde donde estés</h1>
-      <p class="page-hero__sub">Venta y arriendo, con tour virtual 3D y fotografía profesional.</p>
-    </div>
-  </section>
-
-  <!-- ===== Propiedades ===== -->
-  <section class="section" id="propiedades">
-    <div class="container">
-      <div class="filters" role="group" aria-label="Filtrar propiedades">
-        <button class="chip is-active" data-filter="Todas">Todas</button>
-        <button class="chip" data-filter="Venta">Venta</button>
-        <button class="chip" data-filter="Arriendo">Arriendo</button>
+  <main>
+    <section class="page-hero">
+      <svg class="page-hero__mark" viewBox="0 0 100 120" aria-hidden="true" data-parallax="-0.2"><g fill="currentColor"><polygon points="0,52 12,40 22,40 22,120 0,120"/><polygon points="12,40 30,40 88,104 88,120 72,120 12,58"/><polygon points="70,0 88,14 88,120 70,120"/></g></svg>
+      <div class="container">
+        <p class="eyebrow eyebrow--light anim-in" style="--d:.05s">Propiedades</p>
+        <h1 class="page-hero__title"><span class="line"><span class="anim-up" style="--d:.12s">Encuentra tu próxima propiedad</span></span></h1>
+        <p class="page-hero__sub anim-in" style="--d:.3s">Casas, departamentos, terrenos y activos comerciales en el Gran Concepción, con fotografía profesional y tour 3D.</p>
       </div>
-      <div class="grid grid--props" id="props-grid"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== Pie ===== -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="brand">
-        <span class="brand__logo" data-logo></span>
-        <span class="brand__name" data-bind="marca.nombre"></span>
+    <section class="section section--tight">
+      <div class="container">
+        <form class="filters reveal" id="filters" autocomplete="off">
+          <div class="seg" role="group" aria-label="Operación">
+            <label><input type="radio" name="op" value="" checked><span>Todas</span></label>
+            <label><input type="radio" name="op" value="Venta"><span>Comprar</span></label>
+            <label><input type="radio" name="op" value="Arriendo"><span>Arrendar</span></label>
+          </div>
+          <label class="filters__field"><span>Tipo</span><select name="tipo" data-options="tiposPropiedad" data-empty="Todas"></select></label>
+          <label class="filters__field"><span>Comuna</span><select name="comuna" data-options="comunas" data-empty="Todas"></select></label>
+          <label class="filters__field"><span>Dormitorios</span>
+            <select name="dorm"><option value="">Indiferente</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+          </label>
+        </form>
+        <div class="results-bar"><p data-count></p><p class="note-ejemplo" data-ejemplo hidden>Propiedades de ejemplo para mostrar el diseño.</p></div>
+        <div class="grid grid--props" data-props data-filter></div>
+        <div class="empty" data-empty-state hidden>
+          <h3>No encontramos propiedades con esos filtros</h3>
+          <p>Cuéntanos qué buscas y te avisamos cuando tengamos una opción para ti.</p>
+          <a class="btn btn--dark" href="contacto.html?interes=buscar">Dejar mi búsqueda</a>
+        </div>
       </div>
-      <div class="footer__social" id="social"></div>
-      <p class="footer__copy">© <span id="year"></span> <span data-bind="marca.nombre"></span>. Todos los derechos reservados.</p>
-    </div>
-  </footer>
+    </section>
 
-  <!-- Botón flotante WhatsApp -->
-  <a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.1 16 26.1zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>
-  </a>
+    <div data-include="cta"></div>
+  </main>
 
-  <!-- ===== Ficha de propiedad (modal) ===== -->
-  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel">
-      <button class="modal__close" data-close aria-label="Cerrar">×</button>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- Visor de fotos -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox__btn lightbox__close" data-lb="close" aria-label="Cerrar">×</button>
-    <button class="lightbox__btn lightbox__prev" data-lb="prev" aria-label="Anterior">‹</button>
-    <img alt="" id="lightbox-img" />
-    <button class="lightbox__btn lightbox__next" data-lb="next" aria-label="Siguiente">›</button>
-  </div>
-
+  <div data-include="footer"></div>
   <script src="app.js"></script>
 </body>
 </html>

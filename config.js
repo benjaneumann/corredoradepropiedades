@@ -1,102 +1,106 @@
 /* =====================================================================
-   CONFIGURACIÓN DEL SITIO — edita SOLO este archivo para personalizar.
-   Todo lo marcado con [REEMPLAZAR] es un texto o dato provisorio.
+   NEUMANN Gestión Inmobiliaria — CONFIGURACIÓN DEL SITIO
+   Edita SOLO este archivo para cambiar textos, datos y propiedades.
+   [REEMPLAZAR] = dato provisorio · [VERIFICAR] = confirmar antes de lanzar
    ===================================================================== */
 window.SITE = {
-  /* ---------- Marca ---------- */
   marca: {
-    nombre: "Nombre Inmobiliaria",          // [REEMPLAZAR] nombre de la empresa
-    eslogan: "Gestión inmobiliaria integral", // [REEMPLAZAR]
-    logo: "",                                 // [REEMPLAZAR] ruta al logo, ej: "img/logo.svg". Vacío = usa iniciales
-    iniciales: "NI"                           // se muestra mientras no haya logo
+    nombre: "NEUMANN",
+    descriptor: "Gestión Inmobiliaria",
+    // Mensaje propuesto en el expediente; aún no aprobado como lema final.
+    mensaje: "Gestión inmobiliaria integral con respaldo técnico y atención personalizada"
   },
 
-  /* ---------- Colores (cambia aquí la identidad visual) ---------- */
+  /* Paleta tomada del logo (azul marino y dorado) */
   colores: {
-    primario: "#0f3d3e",   // color principal (botones, títulos)
-    acento: "#e0a458",     // color de acento (destacados)
-    oscuro: "#14213d",     // fondos oscuros / textos
-    claro: "#f6f4ef"       // fondos claros
+    azul: "#0b1b33",
+    azul2: "#13294b",
+    dorado: "#b8902f",
+    dorado2: "#d4b062",
+    hueso: "#f5f2eb"
   },
 
-  /* ---------- Contacto ---------- */
   contacto: {
     telefono: "+56 9 0000 0000",            // [REEMPLAZAR]
-    whatsapp: "56900000000",                // [REEMPLAZAR] solo números, con código de país
-    email: "contacto@tuempresa.cl",         // [REEMPLAZAR]
-    direccion: "Dirección de la oficina, Ciudad, Chile", // [REEMPLAZAR]
-    horario: "Lunes a viernes, 9:00 a 18:00",
-    redes: {
-      instagram: "#",                       // [REEMPLAZAR] URLs de redes
-      facebook: "#",
-      linkedin: "#"
-    }
+    whatsapp: "56900000000",                // [REEMPLAZAR] solo números, con 56
+    email: "contacto@tudominio.cl",         // [REEMPLAZAR] dominio aún no definido
+    ciudad: "Concepción, Región del Biobío",
+    horario: "Lunes a viernes, 9:00 a 17:00", // [VERIFICAR] horario de referencia
+    respuesta: "Buscamos responder dentro de 1 hora hábil.", // [VERIFICAR] según operación real
+    redes: { instagram: "#", facebook: "#", linkedin: "#" } // [REEMPLAZAR]
   },
 
-  /* ---------- Portada ---------- */
-  hero: {
-    titulo: "Propiedades que se recorren antes de visitarlas",
-    subtitulo: "Corretaje, tours virtuales 3D, fotografía profesional y soluciones de construcción en un solo lugar.",
-    imagen: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80",
-    botonPrincipal: "Ver propiedades",
-    botonSecundario: "Publica tu propiedad"
-  },
+  /* Comunas de cobertura inicial */
+  comunas: ["Concepción", "Talcahuano", "San Pedro de la Paz", "Chiguayante"],
+  comunasFuturas: ["Coronel", "Hualpén"],
 
-  /* ---------- Nosotros ---------- */
-  nosotros: {
-    resumen: "[REEMPLAZAR] Somos una empresa de gestión inmobiliaria que combina corretaje de propiedades con soluciones de ingeniería y construcción. Acompañamos a propietarios, compradores y arrendatarios en todo el ciclo de vida de una propiedad.",
-    mision: "[REEMPLAZAR] Misión de la empresa.",
-    vision: "[REEMPLAZAR] Visión de la empresa.",
-    valores: ["Transparencia", "Innovación", "Calidad", "Cercanía"] // [REEMPLAZAR]
-  },
+  tiposPropiedad: ["Casa", "Departamento", "Terreno", "Oficina o local", "Bodega o galpón"],
 
-  /* ---------- Servicios ---------- */
-  servicios: {
-    corretaje: [
-      { icono: "🏠", titulo: "Venta de propiedades", texto: "Valorización, publicación con tour 3D y acompañamiento hasta la firma." },
-      { icono: "🔑", titulo: "Arriendo y administración", texto: "Búsqueda y evaluación de arrendatarios, contratos y administración mensual." },
-      { icono: "📊", titulo: "Tasación comercial", texto: "Estimación del valor de mercado según comparables de la zona." }
-    ],
-    ingenieria: [
-      { icono: "📐", titulo: "Ampliaciones", texto: "Diseño, permisos y construcción de nuevos espacios para tu propiedad." },
-      { icono: "🛠️", titulo: "Mejoras y remodelaciones", texto: "Cocinas, baños, terminaciones y renovaciones que suben el valor de la propiedad." },
-      { icono: "🔧", titulo: "Reparaciones y mantención", texto: "Diagnóstico y solución de problemas estructurales, eléctricos, sanitarios y de humedad." }
+  /* Servicios. "estado" = "proximamente" muestra la etiqueta Próximamente */
+  servicios: [
+    { id: "venta", grupo: "Corretaje", titulo: "Corretaje de compraventa",
+      texto: "Tasación comercial orientativa, revisión de antecedentes, estrategia de precio, fotografía, publicación, visitas y negociación hasta la escritura." },
+    { id: "arriendo", grupo: "Corretaje", titulo: "Corretaje de arriendos",
+      texto: "Promoción, visitas, evaluación de interesados, apoyo en el contrato y entrega de la propiedad." },
+    { id: "administracion", grupo: "Gestión", titulo: "Administración de arriendos",
+      texto: "Coordinación con arrendatarios, cobros, seguimiento de incidencias, mantenciones e informe mensual al propietario." },
+    { id: "consultoria", grupo: "Ingeniería", titulo: "Consultoría y evaluación técnica",
+      texto: "Diagnóstico de inmuebles y proyectos: estado constructivo, riesgos, costos y factibilidad antes de comprar, vender o invertir." },
+    { id: "obras", grupo: "Ingeniería", titulo: "Remodelaciones, ampliaciones y mejoras",
+      texto: "Gestión y coordinación de proyectos para reparar, mejorar o ampliar una propiedad y aumentar su valor." },
+    { id: "activos", grupo: "Gestión", titulo: "Terrenos y activos comerciales",
+      texto: "Terrenos para desarrollo, galpones, bodegas, oficinas y locales: captación de compradores e inversionistas." },
+    { id: "condominios", grupo: "Gestión", titulo: "Administración de condominios", estado: "proximamente",
+      texto: "Administración operacional, presupuestos, cobranza, proveedores y mantención de comunidades." }
+  ],
+
+  /* Respaldo técnico — [VERIFICAR] con el CV del fundador antes de publicar detalles */
+  respaldo: {
+    titulo: "Ingeniería y construcción detrás de cada decisión",
+    texto: "Nuestro equipo está dirigido por un profesional con trayectoria en ingeniería, construcción, proyectos y administración de contratos. Esa mirada técnica nos permite evaluar una propiedad más allá de la fotografía: estructura, costos, riesgos y potencial.",
+    puntos: [
+      "Revisión técnica antes de publicar o comprar",
+      "Estimación de costos de reparación o mejora",
+      "Evaluación de terrenos y activos industriales o comerciales",
+      "Un solo equipo para vender, arrendar y mejorar"
     ]
   },
 
+  nosotros: {
+    resumen: "NEUMANN Gestión Inmobiliaria nace en Concepción para resolver de forma integral las necesidades de propietarios, compradores, inversionistas y arrendatarios. Trabajamos como un servicio boutique: pocas propiedades, atención personalizada y respaldo técnico en cada etapa.",
+    mision: "[REEMPLAZAR] Misión de la empresa (pendiente de definir).",
+    vision: "[REEMPLAZAR] Visión de la empresa (pendiente de definir).",
+    valores: ["Confianza", "Respaldo técnico", "Atención personalizada", "Continuidad"]
+  },
+
+  hero: {
+    imagen: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+  },
+
   /* ---------- Propiedades ----------
-     tour3d: URL de inserción (embed) del tour. Matterport: "https://my.matterport.com/show/?m=CODIGO"
-             Otros (Kuula, CloudPano, etc.) también funcionan si entregan un enlace para iframe.
-             Vacío = muestra "Tour 3D próximamente".
-     fotos:  lista de URLs (o rutas locales, ej: "img/prop1/01.jpg"). La primera es la portada.
-  */
+     Son EJEMPLOS para mostrar el diseño: reemplázalas por propiedades reales.
+     operacion: "Venta" o "Arriendo". tipo: uno de tiposPropiedad. comuna: una de comunas.
+     tour3d: enlace de inserción (Matterport: https://my.matterport.com/show/?m=CODIGO). Vacío = próximamente. */
+  ejemplo: true,
   propiedades: [
     {
-      id: "casa-1",
-      titulo: "Casa familiar con jardín",          // [REEMPLAZAR] ejemplo
-      operacion: "Venta",
-      tipo: "Casa",
-      comuna: "Comuna, Ciudad",
-      precio: "UF 9.500",
-      dormitorios: 4, banos: 3, m2Construidos: 180, m2Terreno: 400, estacionamientos: 2,
-      descripcion: "Amplia casa de dos pisos con jardín, quincho y terraza. Excelente iluminación natural y cercana a colegios y comercio.",
-      tour3d: "https://my.matterport.com/show/?m=SxQL3iGyoDo", // tour de demostración público
+      id: "pdlp-casa-01", titulo: "Casa con jardín en sector residencial",
+      operacion: "Venta", tipo: "Casa", comuna: "San Pedro de la Paz",
+      precio: "UF 9.800", dormitorios: 4, banos: 3, m2Construidos: 190, m2Terreno: 420, estacionamientos: 2,
+      descripcion: "Casa de dos pisos con jardín, terraza y quincho. Incluye informe técnico preliminar del estado de la propiedad.",
+      tour3d: "https://my.matterport.com/show/?m=SxQL3iGyoDo",
       fotos: [
         "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80",
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
         "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80"
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80"
       ]
     },
     {
-      id: "depto-1",
-      titulo: "Departamento moderno con vista",
-      operacion: "Arriendo",
-      tipo: "Departamento",
-      comuna: "Comuna, Ciudad",
-      precio: "$750.000 / mes",
-      dormitorios: 2, banos: 2, m2Construidos: 72, m2Terreno: null, estacionamientos: 1,
-      descripcion: "Departamento luminoso en piso alto, cocina integrada, logia y terraza con vista despejada.",
+      id: "conce-depto-01", titulo: "Departamento luminoso cerca del centro",
+      operacion: "Arriendo", tipo: "Departamento", comuna: "Concepción",
+      precio: "$700.000 / mes", dormitorios: 2, banos: 2, m2Construidos: 70, m2Terreno: null, estacionamientos: 1,
+      descripcion: "Departamento en piso alto con terraza, cocina integrada y bodega. Cercano a universidades y servicios.",
       tour3d: "",
       fotos: [
         "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1400&q=80",
@@ -105,18 +109,25 @@ window.SITE = {
       ]
     },
     {
-      id: "casa-2",
-      titulo: "Casa para remodelar, gran potencial",
-      operacion: "Venta",
-      tipo: "Casa",
-      comuna: "Comuna, Ciudad",
-      precio: "UF 5.200",
-      dormitorios: 3, banos: 1, m2Construidos: 110, m2Terreno: 300, estacionamientos: 1,
-      descripcion: "Ideal para ampliar. Te entregamos un presupuesto de remodelación y ampliación junto con la propiedad.",
+      id: "chig-casa-01", titulo: "Casa para remodelar con gran terreno",
+      operacion: "Venta", tipo: "Casa", comuna: "Chiguayante",
+      precio: "UF 5.400", dormitorios: 3, banos: 1, m2Construidos: 115, m2Terreno: 360, estacionamientos: 2,
+      descripcion: "Ideal para ampliar. Junto con la visita entregamos una estimación preliminar de costos de remodelación y ampliación.",
       tour3d: "",
       fotos: [
         "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1400&q=80",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80"
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80"
+      ]
+    },
+    {
+      id: "thno-bodega-01", titulo: "Bodega con acceso para camiones",
+      operacion: "Arriendo", tipo: "Bodega o galpón", comuna: "Talcahuano",
+      precio: "UF 85 / mes", dormitorios: null, banos: 1, m2Construidos: 600, m2Terreno: 1200, estacionamientos: 4,
+      descripcion: "Galpón de estructura metálica con oficina, patio de maniobras y cercanía a puerto y rutas principales.",
+      tour3d: "",
+      fotos: [
+        "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+        "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=80"
       ]
     }
   ]
