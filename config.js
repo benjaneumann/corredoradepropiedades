@@ -83,8 +83,18 @@ window.SITE = {
     imagen: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
   },
 
+  /* ---------- Base de datos del portal de administración (Supabase) ----------
+     Cuando estos dos datos están completos, el sitio muestra las propiedades que
+     se cargan en el portal (admin/) en vez de los ejemplos de más abajo.
+     url: "Project URL" · clave: "Publishable key" (sb_publishable_...) o "anon key".
+     Ambas son públicas por diseño. NUNCA pongas aquí la "secret key" ni la "service_role". */
+  supabase: {
+    url: "https://rbkikidtdzgeyavhngse.supabase.co",
+    clave: "sb_publishable_4DijB2xDLVPw5oqRL2cQYg_EBKJJ_V-"
+  },
+
   /* ---------- Propiedades ----------
-     Son EJEMPLOS para mostrar el diseño: reemplázalas por propiedades reales.
+     Son EJEMPLOS para mostrar el diseño. Se usan solo mientras el portal no esté conectado.
      operacion: "Venta" o "Arriendo". tipo: uno de tiposPropiedad. comuna: una de comunas.
      tour3d: enlace de inserción (Matterport: https://my.matterport.com/show/?m=CODIGO). Vacío = próximamente. */
   ejemplo: true,

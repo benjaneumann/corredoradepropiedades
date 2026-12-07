@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portal de administración | NEUMANN Gestión Inmobiliaria</title>
+  <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=20261207-1" />
+  <script src="../config.js?v=20261207-5"></script>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div class="screen screen--center" id="v-cargando"><div class="spinner" aria-label="Cargando"></div></div>
+
+  <!-- Falta configurar Supabase -->
+  <section class="screen screen--auth" id="v-config" hidden>
+    <div class="auth-card">
+      <img class="auth-card__logo" src="../assets/logo-neumann.png" alt="NEUMANN Gestión Inmobiliaria" />
+      <h1>Portal en preparación</h1>
+      <p>Falta conectar la base de datos. Completa <code>supabase.url</code> y <code>supabase.clave</code> en <code>config.js</code>, siguiendo la guía <code>admin/LEEME.md</code>.</p>
+    </div>
+  </section>
+
+  <!-- Inicio de sesión -->
+  <section class="screen screen--auth" id="v-login" hidden>
+    <form class="auth-card" id="f-login" autocomplete="on">
+      <img class="auth-card__logo" src="../assets/logo-neumann.png" alt="NEUMANN Gestión Inmobiliaria" />
+      <p class="eyebrow">Portal de administración</p>
+      <h1>Ingresar</h1>
+      <label class="field"><span>Correo</span><input type="email" name="email" autocomplete="username" required /></label>
+      <label class="field"><span>Clave</span><input type="password" name="clave" autocomplete="current-password" required /></label>
+      <p class="msg" data-msg></p>
+      <button class="btn btn--full" type="submit">Entrar</button>
+      <button class="link" type="button" id="b-olvide">Olvidé mi clave</button>
+      <a class="link" href="../index.html">← Volver al sitio</a>
+    </form>
+  </section>
+
+  <!-- Nueva clave (después del correo de recuperación) -->
+  <section class="screen screen--auth" id="v-nueva-clave" hidden>
+    <form class="auth-card" id="f-nueva-clave">
+      <img class="auth-card__logo" src="../assets/logo-neumann.png" alt="NEUMANN Gestión Inmobiliaria" />
+      <h1>Crear nueva clave</h1>
+      <label class="field"><span>Nueva clave (mínimo 8 caracteres)</span><input type="password" name="clave" minlength="8" autocomplete="new-password" required /></label>
+      <p class="msg" data-msg></p>
+      <button class="btn btn--full" type="submit">Guardar clave</button>
+    </form>
+  </section>
+
+  <!-- Portal -->
+  <div class="app" id="v-app" hidden>
+    <aside class="side">
+      <a class="side__brand" href="../index.html" target="_blank" rel="noopener" title="Ver sitio público">
+        <img src="../assets/logo-neumann-claro.png" alt="NEUMANN Gestión Inmobiliaria" /></a>
+      <nav class="side__nav">
+        <a href="#resumen" data-nav="resumen">Resumen</a>
+        <a href="#propiedades" data-nav="propiedades">Propiedades</a>
+        <a href="#operaciones" data-nav="operaciones">Ventas y arriendos</a>
+        <a href="#contactos" data-nav="contactos">Contactos</a>
+        <a href="#cuenta" data-nav="cuenta">Mi cuenta</a>
+      </nav>
+      <div class="side__user"><span data-user></span><button class="link link--light" id="b-salir">Cerrar sesión</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="nav-toggle" id="b-menu" aria-label="Menú"><span></span><span></span><span></span></button>
+        <h1 data-title>Resumen</h1>
+        <div class="topbar__actions" data-actions></div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <!-- Panel lateral para formularios -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true">
+      <header class="drawer__head"><h2 data-drawer-title></h2><button class="drawer__close" data-close aria-label="Cerrar">×</button></header>
+      <div class="drawer__body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="admin.js?v=20261207-1"></script>
+</body>
+</html>

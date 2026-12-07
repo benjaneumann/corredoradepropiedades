@@ -1,6 +1,6 @@
 /* NEUMANN Gestión Inmobiliaria — lógica del sitio.
    Los contenidos se editan en config.js; este archivo no necesita cambios. */
-(function () {
+(async function () {
   const S = window.SITE;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -53,7 +53,7 @@
           <div><h5>Contacto</h5><a href="tel:${c.telefono.replace(/\s/g, "")}">${esc(c.telefono)}</a><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><span>${esc(c.ciudad)}</span><span>${esc(c.horario)}</span></div>
           <div><h5>Síguenos</h5>${Object.entries(c.redes).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</div>
         </div>
-        <div class="footer__bottom"><span>© ${new Date().getFullYear()} ${esc(S.marca.nombre)} ${esc(S.marca.descriptor)}</span><span>Gran Concepción, Chile</span></div>
+        <div class="footer__bottom"><span>© ${new Date().getFullYear()} ${esc(S.marca.nombre)} ${esc(S.marca.descriptor)}</span><span>Gran Concepción, Chile · <a class="footer__admin" href="admin/" rel="nofollow">Administración</a></span></div>
       </div></footer>
       <a class="wa-float" href="${waLink(`Hola, quiero información sobre ${S.marca.nombre}.`)}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
         <svg viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.1 16 26.1zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg></a>
@@ -77,11 +77,35 @@
     sel.innerHTML = (sel.dataset.empty ? `<option value="">${esc(sel.dataset.empty)}</option>` : "") +
       items.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
   });
-  if (S.ejemplo) $$("[data-ejemplo]").forEach((el) => (el.hidden = false));
 
   /* Si una foto no carga, se muestra un recuadro neutro */
   const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e9e4d8"/><text x="200" y="158" font-family="sans-serif" font-size="16" fill="#8a826f" text-anchor="middle">Fotografía de la propiedad</text></svg>');
   document.addEventListener("error", (e) => { const t = e.target; if (t.tagName === "IMG" && t.src !== FALLBACK) t.src = FALLBACK; }, true);
+
+  /* ---------- Propiedades cargadas desde el portal de administración ----------
+     Si config.js tiene los datos de Supabase, se muestran las propiedades publicadas
+     en el portal (admin/). Si no, se usan los ejemplos de config.js. */
+  if (S.supabase?.url && S.supabase?.clave) {
+    S.ejemplo = false;
+    S.propiedades = [];
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const cols = "id,codigo,titulo,operacion,tipo,comuna,moneda,precio,dormitorios,banos,m2_construidos,m2_terreno,estacionamientos,descripcion,tour3d,fotos,estado,destacada";
+      const res = await fetch(`${S.supabase.url.replace(/\/$/, "")}/rest/v1/propiedades_publicas?select=${cols}&order=destacada.desc,creado_en.desc`,
+        { headers: { apikey: S.supabase.clave }, signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const nf = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
+      S.propiedades = (await res.json()).map((p) => ({
+        id: p.codigo || p.id, titulo: p.titulo, operacion: p.operacion, tipo: p.tipo, comuna: p.comuna,
+        precio: p.precio == null ? "Consultar" : `${p.moneda === "UF" ? "UF " : "$"}${nf.format(p.precio)}${p.operacion === "Arriendo" ? " / mes" : ""}`,
+        dormitorios: p.dormitorios, banos: p.banos, m2Construidos: p.m2_construidos, m2Terreno: p.m2_terreno, estacionamientos: p.estacionamientos,
+        descripcion: p.descripcion || "", tour3d: p.tour3d || "", fotos: p.fotos?.length ? p.fotos : [FALLBACK], estado: p.estado
+      }));
+    } catch (err) { console.warn("No se pudieron cargar las propiedades:", err); }
+    clearTimeout(timer);
+  }
+  if (S.ejemplo) $$("[data-ejemplo]").forEach((el) => (el.hidden = false));
 
   const heroImg = $("[data-hero-img]");
   if (heroImg) heroImg.style.backgroundImage = `url('${S.hero.imagen}')`;
@@ -106,7 +130,7 @@
   const propCard = (p, i) => `
     <article class="card card--prop reveal" style="--d:${(i % 3) * 0.1}s" data-id="${esc(p.id)}" tabindex="0">
       <div class="card__media"><img src="${esc(p.fotos[0])}" alt="${esc(p.titulo)}" loading="lazy">
-        <span class="tag">${p.operacion === "Venta" ? "Venta" : "Arriendo"}</span>${p.tour3d ? `<span class="tag tag--3d">Tour 3D</span>` : ""}</div>
+        <span class="tag">${p.estado === "Reservada" ? "Reservada" : p.operacion === "Venta" ? "Venta" : "Arriendo"}</span>${p.tour3d ? `<span class="tag tag--3d">Tour 3D</span>` : ""}</div>
       <div class="card__body"><p class="card__loc">${esc(p.tipo)} · ${esc(p.comuna)}</p><h3>${esc(p.titulo)}</h3>
         <p class="card__feats">${feats(p).slice(0, 3).map(esc).join(" · ")}</p>
         <div class="card__foot"><strong>${esc(p.precio)}</strong><span class="link-arrow">Ver ficha</span></div></div>
@@ -114,7 +138,11 @@
 
   $$("[data-props]").forEach((grid) => {
     const limit = +grid.dataset.limit || Infinity;
-    if (!("filter" in grid.dataset)) { grid.innerHTML = S.propiedades.slice(0, limit).map(propCard).join(""); return; }
+    if (!("filter" in grid.dataset)) {
+      grid.innerHTML = S.propiedades.length ? S.propiedades.slice(0, limit).map(propCard).join("")
+        : `<p class="props-empty">Muy pronto publicaremos nuevas propiedades. <a class="link-arrow" href="contacto.html?interes=buscar">Cuéntanos qué buscas</a></p>`;
+      return;
+    }
     const form = $("#filters");
     const opMap = { comprar: "Venta", arrendar: "Arriendo", Venta: "Venta", Arriendo: "Arriendo" };
     const op = opMap[params.get("op")] || "";
