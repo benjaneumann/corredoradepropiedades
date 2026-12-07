@@ -85,7 +85,20 @@
   /* ---------- Propiedades cargadas desde el portal de administración ----------
      Si config.js tiene los datos de Supabase, se muestran las propiedades publicadas
      en el portal (admin/). Si no, se usan los ejemplos de config.js. */
-  if (S.supabase?.url && S.supabase?.clave) {
+  /* Modo demostración: con ?demo=1 en la dirección se muestran las propiedades de ejemplo de config.js
+     (útil para ver cómo se ve un tour 3D o una ficha completa sin tocar las propiedades reales). */
+  const modoDemo = params.has("demo");
+  if (modoDemo) {
+    S.ejemplo = true;
+    // Mantiene el modo demostración al navegar entre páginas del sitio
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href$=".html"], a[href*=".html?"]');
+      if (a && !a.target && a.getAttribute("href").indexOf("demo=") < 0 && !/^https?:/.test(a.getAttribute("href"))) {
+        const u = new URL(a.href); u.searchParams.set("demo", "1"); a.href = u.href;
+      }
+    }, true);
+  }
+  if (!modoDemo && S.supabase?.url && S.supabase?.clave) {
     S.ejemplo = false;
     S.propiedades = [];
     const ctrl = new AbortController();
@@ -247,6 +260,7 @@
       // Dirección compartible con los filtros
       const q = new URLSearchParams();
       Object.entries(f).forEach(([k, v]) => { if (k === "c") { if (v.length) q.set("c", v.join(",")); } else if (v && !(k === "moneda" && !f.pmin && !f.pmax) && !(k === "orden" && v === "reciente")) q.set(k, v); });
+      if (modoDemo) q.set("demo", "1");
       history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
       observeReveals(grid);
     }
