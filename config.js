@@ -128,7 +128,7 @@ window.SITE = {
       operacion: "Venta", tipo: "Casa", comuna: "San Pedro de la Paz",
       precio: "UF 9.800", dormitorios: 4, banos: 3, m2Construidos: 190, m2Terreno: 420, estacionamientos: 2,
       descripcion: "Casa de dos pisos con jardín, terraza y quincho. Incluye informe técnico preliminar del estado de la propiedad.",
-      tour3d: "https://my.matterport.com/show/?m=SxQL3iGyoDo",
+      tour3d: "https://my.matterport.com/show/?m=d7Kai9ZKt4D", // tour público de demostración (casa terminada)
       caracteristicas: ["piscina", "quincho", "jardin", "terraza", "calefaccion", "chimenea", "cocina_equipada", "alarma", "porton_electrico"],
       fotos: [
         "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80",
