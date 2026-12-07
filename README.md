@@ -25,3 +25,6 @@ El buscador lleva a `propiedades.html` con filtros (comprar/arrendar) o a `conta
 - `assets/logo-neumann.png` logo oficial con fondo transparente (página Nosotros)
 - `assets/logo-neumann-claro.png` versión con letras blancas para fondos oscuros (barra superior y pie)
 - `styles.css` diseño y animaciones · `app.js` funcionamiento · `config.js` contenidos
+
+## Al publicar cambios
+Los navegadores guardan en caché `styles.css`, `app.js` y `config.js`. Después de editarlos, cambia el número `?v=...` en las etiquetas de las 6 páginas `.html` para que todos vean la versión nueva.
