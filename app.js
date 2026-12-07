@@ -28,7 +28,7 @@
     <g class="isotipo__n"><polygon points="0,52 12,40 22,40 22,120 0,120"/><polygon points="12,40 30,40 88,104 88,120 72,120 12,58"/><polygon points="70,0 88,14 88,120 70,120"/></g>
     <g class="isotipo__bars"><polygon class="b1" points="30,31 37,25 37,43 30,35"/><polygon class="b2" points="43,20 50,14 50,57 43,49"/><polygon class="b3" points="56,9 63,3 63,71 56,64"/></g></svg>`;
   const brand = `<a href="index.html" class="brand" aria-label="NEUMANN Gestión Inmobiliaria, inicio">
-      <img class="brand__logo" src="${esc(S.marca.logo)}" alt="${esc(S.marca.nombre)} ${esc(S.marca.descriptor)}" width="1400" height="429"></a>`;
+      <img class="brand__logo" src="${esc(S.marca.logoClaro)}" alt="${esc(S.marca.nombre)} ${esc(S.marca.descriptor)}" width="1400" height="429"></a>`;
 
   /* ---------- Bloques compartidos ---------- */
   const nav = [["inicio", "index.html", "Inicio"], ["propiedades", "propiedades.html", "Propiedades"], ["servicios", "servicios.html", "Servicios"],

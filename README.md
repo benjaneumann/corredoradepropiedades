@@ -22,5 +22,6 @@ El buscador lleva a `propiedades.html` con filtros (comprar/arrendar) o a `conta
 
 ## Archivos
 - `assets/isotipo.svg` ícono de la pestaña (N con las franjas negra, roja y amarilla)
-- `assets/logo-neumann.png` logo oficial con fondo transparente (encabezado, pie y Nosotros)
+- `assets/logo-neumann.png` logo oficial con fondo transparente (página Nosotros)
+- `assets/logo-neumann-claro.png` versión con letras blancas para fondos oscuros (barra superior y pie)
 - `styles.css` diseño y animaciones · `app.js` funcionamiento · `config.js` contenidos

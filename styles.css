@@ -425,3 +425,20 @@ body.is-loaded .anim-in { opacity: 1; transform: none; transition: opacity .9s v
   .header__inner { height: 74px; }
   .brand__logo, .header.is-scrolled .brand__logo { height: 44px; }
 }
+
+/* =====================================================================
+   Barra superior transparente sobre la portada (versión clara del logo)
+   ===================================================================== */
+.header, .header.is-scrolled, .header.menu-open { background: transparent; box-shadow: none; }
+.header::before { content: ""; position: absolute; inset: 0 0 -40px; background: linear-gradient(to bottom, rgba(7,18,35,.55), rgba(7,18,35,0)); pointer-events: none; transition: opacity .4s; }
+.header.is-scrolled, .header.menu-open { background: rgba(11,27,51,.94); backdrop-filter: blur(10px); box-shadow: 0 8px 28px -12px rgba(0,0,0,.45); }
+.header.is-scrolled::before, .header.menu-open::before { opacity: 0; }
+.header__inner { position: relative; }
+.nav a:not(.btn), .nav a.is-current:not(.btn) { color: #fff; }
+.nav-toggle span { background: #fff; }
+.footer__brand .brand { background: none; padding: 0; }
+@media (max-width: 760px) {
+  .nav { background: var(--azul); box-shadow: 0 16px 30px -16px rgba(0,0,0,.5); }
+  .nav a:not(.btn) { border-bottom-color: rgba(255,255,255,.1); }
+  .nav a.is-current:not(.btn) { color: var(--dorado2); }
+}

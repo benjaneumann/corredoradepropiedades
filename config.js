@@ -8,6 +8,7 @@ window.SITE = {
     nombre: "NEUMANN",
     descriptor: "Gestión Inmobiliaria",
     logo: "assets/logo-neumann.png", // logo oficial con fondo transparente
+    logoClaro: "assets/logo-neumann-claro.png", // versión con letras blancas para fondos oscuros (barra superior y pie)
     // Mensaje propuesto en el expediente; aún no aprobado como lema final.
     mensaje: "Gestión inmobiliaria integral con respaldo técnico y atención personalizada"
   },
