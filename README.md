@@ -1,6 +1,7 @@
 # NEUMANN Gestión Inmobiliaria · Sitio web
 
 Sitio estático (HTML, CSS y JavaScript, sin servidor) publicado con GitHub Pages.
+Las propiedades, ventas y arriendos se gestionan en el **portal de administración** (`admin/`), que guarda los datos en Supabase. Guía completa en [`admin/LEEME.md`](admin/LEEME.md).
 
 ## Cómo editar
 Todo el contenido está en **`config.js`**:
@@ -8,7 +9,8 @@ Todo el contenido está en **`config.js`**:
 - **contacto**: teléfono, WhatsApp, correo, horario y redes
 - **comunas**, **tipos de propiedad** y **servicios** (los servicios con `estado: "proximamente"` muestran esa etiqueta)
 - **respaldo técnico**, **nosotros** (misión y visión pendientes)
-- **propiedades**: cada una con precio, características, fotos y tour 3D (`tour3d`)
+- **supabase**: conexión con el portal de administración (ver `admin/LEEME.md`)
+- **propiedades**: ejemplos que se muestran solo mientras el portal no esté conectado
 
 Marcas en el archivo: `[REEMPLAZAR]` = dato provisorio; `[VERIFICAR]` = confirmar antes del lanzamiento.
 Las propiedades actuales son **ejemplos**; mientras `ejemplo: true`, el sitio lo indica.
@@ -17,6 +19,8 @@ Las propiedades actuales son **ejemplos**; mientras `ejemplo: true`, el sitio lo
 - `index.html` portada con buscador (Comprar, Arrendar, Vender, Cotizar servicio)
 - `propiedades.html` listado con filtros y ficha (tour 3D + fotos)
 - `servicios.html`, `tours-3d.html`, `nosotros.html`, `contacto.html`
+- `admin/` portal de administración con usuario y clave (no aparece en buscadores)
+- `supabase/esquema.sql` tablas y reglas de seguridad de la base de datos
 
 El buscador lleva a `propiedades.html` con filtros (comprar/arrendar) o a `contacto.html` con el formulario listo (vender/cotizar). El formulario abre WhatsApp con el mensaje.
 

@@ -442,3 +442,8 @@ body.is-loaded .anim-in { opacity: 1; transform: none; transition: opacity .9s v
   .nav a:not(.btn) { border-bottom-color: rgba(255,255,255,.1); }
   .nav a.is-current:not(.btn) { color: var(--dorado2); }
 }
+
+/* Portal de administración: enlace discreto y aviso sin propiedades */
+.footer__admin { opacity: .55; transition: opacity .2s; }
+.footer__admin:hover { opacity: 1; }
+.props-empty { grid-column: 1 / -1; color: var(--gris); display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
