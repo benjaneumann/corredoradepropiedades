@@ -117,7 +117,7 @@
         precio: p.precio == null ? "Consultar" : `${p.moneda === "UF" ? "UF " : "$"}${nf.format(p.precio)}${p.operacion === "Arriendo" ? " / mes" : ""}`,
         precioNum: p.precio == null ? null : Number(p.precio), moneda: p.moneda,
         dormitorios: p.dormitorios, banos: p.banos, m2Construidos: p.m2_construidos, m2Terreno: p.m2_terreno, estacionamientos: p.estacionamientos,
-        descripcion: p.descripcion || "", tour3d: p.tour3d || "", fotos: p.fotos?.length ? p.fotos : [FALLBACK], estado: p.estado,
+        descripcion: p.descripcion || "", tour3d: (p.tour3d || "").replace(/&amp;/g, "&"), fotos: p.fotos?.length ? p.fotos : [FALLBACK], estado: p.estado,
         caracteristicas: p.caracteristicas || [], creado: p.creado_en
       }));
     } catch (err) { console.warn("No se pudieron cargar las propiedades:", err); }

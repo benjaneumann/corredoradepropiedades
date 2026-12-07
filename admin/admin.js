@@ -337,6 +337,7 @@ async function formPropiedad(p = null) {
     if (subiendo) { msg.textContent = "Espera a que terminen de subir las fotos."; return; }
     const d = leer(form);
     if (!d.titulo) { msg.textContent = "El título es obligatorio."; form.titulo.focus(); return; }
+    if (d.tour3d) d.tour3d = d.tour3d.replace(/&amp;/g, "&"); // enlaces copiados con "&amp;"
     if (d.tour3d && !/^https:\/\//.test(d.tour3d)) { msg.textContent = "El enlace del tour 3D debe comenzar con https://"; return; }
     d.fotos = fotos;
     d.caracteristicas = $$("[data-car]:checked", form).map((el) => el.value);
