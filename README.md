@@ -21,6 +21,6 @@ Las propiedades actuales son **ejemplos**; mientras `ejemplo: true`, el sitio lo
 El buscador lleva a `propiedades.html` con filtros (comprar/arrendar) o a `contacto.html` con el formulario listo (vender/cotizar). El formulario abre WhatsApp con el mensaje.
 
 ## Archivos
-- `assets/isotipo.svg` isotipo (N con barras doradas) redibujado en vector a partir del logo
-- `assets/logo-neumann.png` logo completo (vista previa en baja resolución; reemplazar por la versión final)
+- `assets/isotipo.svg` ícono de la pestaña (N con las franjas negra, roja y amarilla)
+- `assets/logo-neumann.png` logo oficial con fondo transparente (encabezado, pie y Nosotros)
 - `styles.css` diseño y animaciones · `app.js` funcionamiento · `config.js` contenidos

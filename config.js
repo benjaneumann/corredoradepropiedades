@@ -7,17 +7,22 @@ window.SITE = {
   marca: {
     nombre: "NEUMANN",
     descriptor: "Gestión Inmobiliaria",
+    logo: "assets/logo-neumann.png", // logo oficial con fondo transparente
     // Mensaje propuesto en el expediente; aún no aprobado como lema final.
     mensaje: "Gestión inmobiliaria integral con respaldo técnico y atención personalizada"
   },
 
-  /* Paleta tomada del logo (azul marino y dorado) */
+  /* Paleta tomada del logo: azul marino y dorado como base; franjas como acento */
   colores: {
     azul: "#0b1b33",
     azul2: "#13294b",
     dorado: "#b8902f",
     dorado2: "#d4b062",
-    hueso: "#f5f2eb"
+    hueso: "#f5f2eb",
+    // Franjas del logo (negro, rojo y amarillo): se usan como detalle, no como colores principales
+    franja1: "#000000",
+    franja2: "#dd0000",
+    franja3: "#ffce00"
   },
 
   contacto: {

@@ -26,9 +26,9 @@
   /* ---------- Isotipo (N con barras doradas) ---------- */
   const isotipo = (cls = "") => `<svg class="isotipo ${cls}" viewBox="0 0 100 120" aria-hidden="true">
     <g class="isotipo__n"><polygon points="0,52 12,40 22,40 22,120 0,120"/><polygon points="12,40 30,40 88,104 88,120 72,120 12,58"/><polygon points="70,0 88,14 88,120 70,120"/></g>
-    <g class="isotipo__bars"><polygon points="30,31 37,25 37,43 30,35"/><polygon points="43,20 50,14 50,57 43,49"/><polygon points="56,9 63,3 63,71 56,64"/></g></svg>`;
+    <g class="isotipo__bars"><polygon class="b1" points="30,31 37,25 37,43 30,35"/><polygon class="b2" points="43,20 50,14 50,57 43,49"/><polygon class="b3" points="56,9 63,3 63,71 56,64"/></g></svg>`;
   const brand = `<a href="index.html" class="brand" aria-label="NEUMANN Gestión Inmobiliaria, inicio">
-      ${isotipo()}<span class="brand__text"><span class="brand__name">${esc(S.marca.nombre)}</span><span class="brand__desc">${esc(S.marca.descriptor)}</span></span></a>`;
+      <img class="brand__logo" src="${esc(S.marca.logo)}" alt="${esc(S.marca.nombre)} ${esc(S.marca.descriptor)}" width="1400" height="429"></a>`;
 
   /* ---------- Bloques compartidos ---------- */
   const nav = [["inicio", "index.html", "Inicio"], ["propiedades", "propiedades.html", "Propiedades"], ["servicios", "servicios.html", "Servicios"],
@@ -90,7 +90,7 @@
   const ticker = $("[data-ticker]");
   if (ticker) {
     const words = ["Corretaje", "Administración de arriendos", "Tours virtuales 3D", "Consultoría técnica", "Fotografía profesional", "Remodelaciones", "Terrenos y activos", ...S.comunas];
-    const row = words.map((w) => `<span>${esc(w)}</span><i>${isotipo("isotipo--mini")}</i>`).join("");
+    const row = words.map((w) => `<span>${esc(w)}</span><i class="ticker__dot"></i>`).join("");
     ticker.innerHTML = `<div class="ticker__row">${row}</div><div class="ticker__row">${row}</div>`;
   }
 

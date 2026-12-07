@@ -385,3 +385,43 @@ body.is-loaded .anim-in { opacity: 1; transform: none; transition: opacity .9s v
   .reveal, .anim-in, .anim-up { opacity: 1 !important; transform: none !important; }
   .media-reveal::before { display: none; }
 }
+
+
+/* =====================================================================
+   Logo oficial (azul marino sobre fondo claro)
+   El encabezado es blanco para mostrar el logo con sus colores reales.
+   ===================================================================== */
+:root { --franja1: #000; --franja2: #dd0000; --franja3: #ffce00; }
+.header, .header.is-scrolled, .header.menu-open { background: #fff; }
+.header { box-shadow: 0 1px 0 rgba(11,27,51,.08); }
+.header.is-scrolled { box-shadow: 0 8px 28px -12px rgba(11,27,51,.3); }
+.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--franja1) 0 33.33%, var(--franja2) 33.33% 66.66%, var(--franja3) 66.66%); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.header.is-scrolled::after { transform: scaleX(1); }
+.brand__logo { height: 46px; width: auto; transition: height .4s var(--ease); }
+.header.is-scrolled .brand__logo { height: 38px; }
+.nav a:not(.btn) { color: var(--azul); }
+.nav a.is-current:not(.btn) { color: var(--azul); }
+.nav-toggle span { background: var(--azul); }
+.isotipo__bars .b1 { fill: var(--franja1); }
+.isotipo__bars .b2 { fill: var(--franja2); }
+.isotipo__bars .b3 { fill: var(--franja3); }
+.tour--empty .isotipo__n { fill: #fff; }
+.tour--empty .isotipo__bars .b1 { fill: #fff; opacity: .55; }
+.ticker__dot { width: 8px; height: 8px; background: var(--azul); transform: rotate(45deg); flex: none; }
+.footer__brand .brand { background: #fff; padding: .9rem 1.1rem; border-radius: var(--radio); display: inline-flex; }
+.footer__brand .brand__logo { height: 44px; }
+.brand-logo { width: min(440px, 100%); }
+@media (max-width: 760px) {
+  .brand__logo, .header.is-scrolled .brand__logo { height: 34px; }
+  .nav { background: #fff; box-shadow: 0 16px 30px -16px rgba(11,27,51,.35); }
+  .nav a:not(.btn) { border-bottom-color: var(--borde); }
+  .nav a.is-current:not(.btn) { color: var(--dorado); }
+}
+.header__inner { height: 92px; }
+.brand__logo { height: 58px; }
+.header.is-scrolled .header__inner { height: 72px; }
+.header.is-scrolled .brand__logo { height: 46px; }
+@media (max-width: 760px) {
+  .header__inner { height: 74px; }
+  .brand__logo, .header.is-scrolled .brand__logo { height: 44px; }
+}
