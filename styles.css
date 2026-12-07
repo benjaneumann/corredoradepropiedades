@@ -627,3 +627,9 @@ body.filters-open .wa-float { display: none; }
   .filters__more-foot .btn { white-space: nowrap; }
   .filters__more-foot [data-clear] { flex: 0 0 auto; }
 }
+
+/* Botón Contacto marcado como página actual: sin la línea del menú encima */
+.nav a.btn.is-current::after { transform: translateY(101%); left: 0; right: 0; bottom: 0; height: auto; }
+.nav a.btn.is-current:hover::after { transform: none; }
+.nav a.btn.is-current { color: var(--azul); box-shadow: 0 0 0 3px rgba(212,176,98,.35); }
+.nav a.btn.is-current:hover { color: #fff; }
