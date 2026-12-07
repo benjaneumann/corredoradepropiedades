@@ -62,7 +62,7 @@
       <div class="lightbox" id="lightbox" aria-hidden="true">
         <button class="lightbox__btn lightbox__close" data-lb="close" aria-label="Cerrar">×</button>
         <button class="lightbox__btn lightbox__prev" data-lb="prev" aria-label="Anterior">‹</button>
-        <img alt="" id="lightbox-img" />
+        <img alt="" id="lightbox-img" /><p class="lightbox__count" id="lightbox-count"></p>
         <button class="lightbox__btn lightbox__next" data-lb="next" aria-label="Siguiente">›</button></div>`
   };
   $$("[data-include]").forEach((el) => { el.outerHTML = partials[el.dataset.include] || ""; });
@@ -258,43 +258,126 @@
   /* ---------- Ficha de propiedad ---------- */
   const modal = $("#modal");
   let current = null;
-  function openProp(id) {
-    const p = S.propiedades.find((x) => x.id === id);
+  const ICON = {
+    dorm: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 14h18M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>',
+    bano: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+    const: '<path d="M3 21V9l9-6 9 6v12M3 21h18M9 21v-6h6v6"/>',
+    terreno: '<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7zM9 4v13M15 7v13"/>',
+    estac: '<path d="M5 17h14M6 17l1.5-5h9L18 17M7 17v2M17 17v2M8.5 14.5h.01M15.5 14.5h.01M9 12l1-3h4l1 3"/>'
+  };
+  const icon = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+  const nfm = new Intl.NumberFormat("es-CL");
+  const stats = (p) => [
+    p.dormitorios && ["dorm", p.dormitorios, p.dormitorios === 1 ? "Dormitorio" : "Dormitorios"],
+    p.banos && ["bano", p.banos, p.banos === 1 ? "Baño" : "Baños"],
+    p.m2Construidos && ["const", `${nfm.format(p.m2Construidos)} m²`, "Construidos"],
+    p.m2Terreno && ["terreno", `${nfm.format(p.m2Terreno)} m²`, "Terreno"],
+    p.estacionamientos && ["estac", p.estacionamientos, p.estacionamientos === 1 ? "Estacionamiento" : "Estacionamientos"]
+  ].filter(Boolean);
+
+  function openProp(id, { push = true } = {}) {
+    const p = S.propiedades.find((x) => String(x.id) === String(id));
     if (!p) return;
     current = p;
-    const tour = p.tour3d
-      ? `<div class="tour"><iframe src="${esc(p.tour3d)}" allow="xr-spatial-tracking; fullscreen" allowfullscreen loading="lazy" title="Tour 3D"></iframe></div>`
-      : `<div class="tour tour--empty"><div>${isotipo()}<strong>Tour 3D próximamente</strong><span>Esta propiedad está en proceso de escaneo.</span></div></div>`;
+    const n = p.fotos.length;
+    const estado = p.estado === "Reservada" ? "Reservada" : p.operacion;
+    const waMsg = `Hola, me interesa la propiedad "${p.titulo}" (código ${p.id}).`;
+    const visita = `contacto.html?interes=${p.operacion === "Venta" ? "comprar" : "arrendar"}&tipo=${encodeURIComponent(p.tipo)}&comuna=${encodeURIComponent(p.comuna)}`;
+    const side = p.fotos.slice(1, 3);
+    const photos = `
+      <div class="ficha__photos ficha__photos--${Math.min(n, 3)}">
+        <button class="ficha__ph ficha__ph--main" data-i="0" aria-label="Ver foto 1 de ${n}"><img src="${esc(p.fotos[0])}" alt="${esc(p.titulo)}"></button>
+        ${side.map((f, k) => `<button class="ficha__ph" data-i="${k + 1}" aria-label="Ver foto ${k + 2} de ${n}"><img src="${esc(f)}" alt="Foto ${k + 2}" loading="lazy">
+          ${k === side.length - 1 && n > 3 ? `<span class="ficha__more">+${n - 3} ${n - 3 === 1 ? "foto" : "fotos"}</span>` : ""}</button>`).join("")}
+      </div>
+      <div class="ficha__carousel" data-carousel>${p.fotos.map((f, i) => `<button class="ficha__slide" data-i="${i}"><img src="${esc(f)}" alt="Foto ${i + 1}" loading="lazy"></button>`).join("")}</div>
+      ${n > 1 ? `<span class="ficha__count" data-count-car>1 / ${n}</span>` : ""}
+      <button class="ficha__allbtn" data-i="0">Ver ${n === 1 ? "la foto" : `las ${n} fotos`}</button>`;
+    const descr = (p.descripcion || "").split(/\n+/).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("") || "<p>Pronto agregaremos la descripción de esta propiedad.</p>";
+    const detalles = [["Operación", p.operacion], ["Tipo", p.tipo], ["Comuna", p.comuna], ["Código", p.id]]
+      .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+
     $("#modal-body").innerHTML = `
-      <div class="ficha__tabs"><button class="chip is-active" data-tab="tour">Tour 3D</button><button class="chip" data-tab="fotos">Fotos (${p.fotos.length})</button></div>
-      <div data-pane="tour">${tour}</div>
-      <div data-pane="fotos" hidden><div class="gallery">${p.fotos.map((f, i) => `<img src="${esc(f)}" alt="Foto ${i + 1}" data-i="${i}" loading="lazy">`).join("")}</div></div>
-      <div class="ficha__info">
-        <div><p class="card__loc">${esc(p.operacion)} · ${esc(p.tipo)} · ${esc(p.comuna)}</p><h3>${esc(p.titulo)}</h3>
-          <ul class="feats">${feats(p).map((f) => `<li>${esc(f)}</li>`).join("")}</ul><p>${esc(p.descripcion)}</p></div>
-        <aside class="ficha__cta"><p class="ficha__price">${esc(p.precio)}</p>
-          <a class="btn" target="_blank" rel="noopener" href="${waLink(`Hola, me interesa la propiedad "${p.titulo}" (${p.id}).`)}">Consultar por WhatsApp</a>
-          <a class="btn btn--line-dark" href="contacto.html?interes=${p.operacion === "Venta" ? "comprar" : "arrendar"}&tipo=${encodeURIComponent(p.tipo)}&comuna=${encodeURIComponent(p.comuna)}">Agendar visita</a></aside>
-      </div>`;
-    if (!p.tour3d) switchTab("fotos");
+      <article class="ficha">
+        <header class="ficha__head">
+          <div>
+            <p class="ficha__kicker"><span class="ficha__badge ${p.estado === "Reservada" ? "is-reservada" : ""}">${esc(estado)}</span>${esc(p.tipo)} · ${esc(p.comuna)}</p>
+            <h2 class="ficha__title" id="ficha-title">${esc(p.titulo)}</h2>
+          </div>
+          <div class="ficha__headprice"><span>${p.operacion === "Arriendo" ? "Arriendo" : "Precio"}</span><strong>${esc(p.precio)}</strong></div>
+        </header>
+
+        <div class="ficha__media">
+          ${p.tour3d ? `<div class="ficha__switch" role="tablist">
+            <button role="tab" class="is-active" data-view="fotos">Fotos (${n})</button>
+            <button role="tab" data-view="tour"><b>3D</b> Tour virtual</button></div>` : ""}
+          <div data-pane="fotos">${photos}</div>
+          ${p.tour3d ? `<div data-pane="tour" hidden><div class="tour"><iframe data-src="${esc(p.tour3d)}" allow="xr-spatial-tracking; fullscreen" allowfullscreen title="Tour 3D de ${esc(p.titulo)}"></iframe></div></div>` : ""}
+        </div>
+
+        <div class="ficha__body">
+          <div class="ficha__main">
+            ${stats(p).length ? `<ul class="ficha__stats">${stats(p).map(([k, v, t]) => `<li>${icon(k)}<strong>${esc(v)}</strong><span>${t}</span></li>`).join("")}</ul>` : ""}
+            <section class="ficha__sec"><h3>Descripción</h3>${descr}</section>
+            ${p.tour3d ? `<button class="ficha__tourcta" data-view="tour"><span>3D</span><div><strong>Recorre esta propiedad en 3D</strong><small>Muévete por cada ambiente desde tu pantalla</small></div></button>`
+              : `<div class="ficha__tourcta is-soon"><span>3D</span><div><strong>Tour 3D próximamente</strong><small>Esta propiedad está en proceso de escaneo.</small></div></div>`}
+            <section class="ficha__sec"><h3>Detalles</h3><dl class="ficha__dl">${detalles}</dl></section>
+          </div>
+
+          <aside class="ficha__aside">
+            <div class="ficha__card">
+              <span class="ficha__card-k">${p.operacion === "Arriendo" ? "Valor de arriendo" : "Precio de venta"}</span>
+              <p class="ficha__price">${esc(p.precio)}</p>
+              <a class="btn btn--wa" target="_blank" rel="noopener" href="${waLink(waMsg)}">Consultar por WhatsApp</a>
+              <a class="btn btn--line-dark" href="${visita}">Agendar una visita</a>
+              <button class="ficha__share" data-share>Copiar enlace de la ficha</button>
+              <p class="ficha__resp">${esc(c.respuesta || "")}</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="ficha__bar">
+          <div><span>${p.operacion === "Arriendo" ? "Arriendo" : "Precio"}</span><strong>${esc(p.precio)}</strong></div>
+          <a class="btn btn--wa" target="_blank" rel="noopener" href="${waLink(waMsg)}">WhatsApp</a>
+        </div>
+      </article>`;
+
+    const car = $("[data-carousel]", modal), cnt = $("[data-count-car]", modal);
+    if (car && cnt) car.addEventListener("scroll", () => { cnt.textContent = `${Math.round(car.scrollLeft / car.clientWidth) + 1} / ${n}`; }, { passive: true });
     modal.setAttribute("aria-hidden", "false");
+    modal.setAttribute("aria-labelledby", "ficha-title");
+    $(".modal__panel", modal).scrollTop = 0;
     document.body.classList.add("no-scroll");
+    if (push) history.replaceState(null, "", `${location.pathname}${location.search}#ficha=${encodeURIComponent(p.id)}`);
+    $(".modal__close", modal).focus({ preventScroll: true });
   }
-  function closeModal() { modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("no-scroll"); $("#modal-body").innerHTML = ""; }
-  function switchTab(t) {
-    $$("[data-tab]", modal).forEach((b) => b.classList.toggle("is-active", b.dataset.tab === t));
-    $$("[data-pane]", modal).forEach((p) => (p.hidden = p.dataset.pane !== t));
+  function closeModal() {
+    modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("no-scroll"); $("#modal-body").innerHTML = "";
+    if (location.hash.startsWith("#ficha=")) history.replaceState(null, "", location.pathname + location.search);
+  }
+  function switchView(v) {
+    $$(".ficha__switch [data-view]", modal).forEach((b) => b.classList.toggle("is-active", b.dataset.view === v));
+    $$("[data-pane]", modal).forEach((p) => (p.hidden = p.dataset.pane !== v));
+    const fr = $("iframe[data-src]", modal);
+    if (v === "tour" && fr && !fr.src) fr.src = fr.dataset.src; // el tour se carga solo al pedirlo
+    if (v === "tour") $(".ficha__media", modal).scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.addEventListener("click", (e) => { const card = e.target.closest(".card--prop"); if (card) openProp(card.dataset.id); });
   document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.classList?.contains("card--prop")) openProp(e.target.dataset.id); });
   modal.addEventListener("click", (e) => {
-    if (e.target.closest("[data-close]")) closeModal();
-    const tab = e.target.closest("[data-tab]"); if (tab) switchTab(tab.dataset.tab);
-    const img = e.target.closest(".gallery img"); if (img) openLb(+img.dataset.i);
+    if (e.target.closest("[data-close]")) return closeModal();
+    const view = e.target.closest("[data-view]"); if (view) return switchView(view.dataset.view);
+    const ph = e.target.closest("[data-i]"); if (ph) return openLb(+ph.dataset.i);
+    const share = e.target.closest("[data-share]");
+    if (share) navigator.clipboard?.writeText(location.href).then(() => { share.textContent = "Enlace copiado"; setTimeout(() => (share.textContent = "Copiar enlace de la ficha"), 2000); });
   });
+  const fichaHash = decodeURIComponent((location.hash.match(/^#ficha=(.+)$/) || [])[1] || "");
+  if (fichaHash) openProp(fichaHash, { push: false });
   const lb = $("#lightbox"); let lbI = 0;
-  const openLb = (i) => { lbI = i; $("#lightbox-img").src = current.fotos[i]; lb.setAttribute("aria-hidden", "false"); };
-  const moveLb = (d) => { lbI = (lbI + d + current.fotos.length) % current.fotos.length; $("#lightbox-img").src = current.fotos[lbI]; };
+  const showLb = () => { $("#lightbox-img").src = current.fotos[lbI]; $("#lightbox-count").textContent = `${lbI + 1} / ${current.fotos.length}`;
+    lb.classList.toggle("is-single", current.fotos.length < 2); };
+  const openLb = (i) => { lbI = i; showLb(); lb.setAttribute("aria-hidden", "false"); };
+  const moveLb = (d) => { lbI = (lbI + d + current.fotos.length) % current.fotos.length; showLb(); };
   const closeLb = () => lb.setAttribute("aria-hidden", "true");
   lb.addEventListener("click", (e) => { const a = e.target.dataset.lb; if (a === "close" || e.target === lb) closeLb(); else if (a === "prev") moveLb(-1); else if (a === "next") moveLb(1); });
   document.addEventListener("keydown", (e) => {
