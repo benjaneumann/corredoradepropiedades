@@ -268,6 +268,9 @@ async function formPropiedad(p = null) {
         <label class="field"><span>m² construidos</span><input name="m2_construidos" type="number" min="0" step="any" value="${esc(p.m2_construidos)}"></label>
         <label class="field"><span>m² terreno</span><input name="m2_terreno" type="number" min="0" step="any" value="${esc(p.m2_terreno)}"></label>
       </div>
+      <p class="form__section">Equipamiento <small style="text-transform:none;letter-spacing:0;color:var(--gris)">(se usa en los filtros del sitio)</small></p>
+      <div class="cars-admin">${(S.caracteristicas || []).map((g) => `<fieldset><legend>${esc(g.grupo)}</legend>
+        ${g.items.map(([k, t]) => `<label class="check"><input type="checkbox" data-car value="${esc(k)}" ${(p.caracteristicas || []).includes(k) ? "checked" : ""}> ${esc(t)}</label>`).join("")}</fieldset>`).join("")}</div>
       <label class="field"><span>Descripción</span><textarea name="descripcion" rows="4">${esc(p.descripcion)}</textarea></label>
       <label class="field"><span>Tour 3D <small>(enlace Matterport, opcional)</small></span><input name="tour3d" type="url" value="${esc(p.tour3d)}" placeholder="https://my.matterport.com/show/?m=CODIGO"></label>
 
@@ -336,13 +339,19 @@ async function formPropiedad(p = null) {
     if (!d.titulo) { msg.textContent = "El título es obligatorio."; form.titulo.focus(); return; }
     if (d.tour3d && !/^https:\/\//.test(d.tour3d)) { msg.textContent = "El enlace del tour 3D debe comenzar con https://"; return; }
     d.fotos = fotos;
+    d.caracteristicas = $$("[data-car]:checked", form).map((el) => el.value);
     btn.disabled = true; msg.textContent = "";
     try {
       if (nuevo) await q(sb.from("propiedades").insert(d));
       else await q(sb.from("propiedades").update(d).eq("id", p.id));
       borrarFotos(fotosOriginales.filter((u) => !fotos.includes(u)));
       cerrarPanel(); toast(nuevo ? "Propiedad creada." : "Cambios guardados."); route();
-    } catch (err) { msg.textContent = traducir(err); btn.disabled = false; }
+    } catch (err) {
+      msg.textContent = /caracteristicas/i.test(err?.message || "")
+        ? "Falta actualizar la base de datos para guardar el equipamiento: ejecuta supabase/migracion-02-caracteristicas.sql en el SQL Editor de Supabase."
+        : traducir(err);
+      btn.disabled = false;
+    }
   });
   $("[data-close]", form).addEventListener("click", () => borrarFotos(subidasNuevas));
   $("[data-borrar]", form)?.addEventListener("click", async () => {

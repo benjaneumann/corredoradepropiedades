@@ -52,6 +52,7 @@ create table if not exists public.propiedades (
   descripcion      text,
   tour3d           text,
   fotos            text[] not null default '{}',
+  caracteristicas  text[] not null default '{}',  -- piscina, quincho, aire_acondicionado, etc. (claves de config.js)
   estado           text not null default 'Disponible'
                    check (estado in ('Disponible', 'Reservada', 'Vendida', 'Arrendada', 'Retirada')),
   publicada        boolean not null default false, -- visible en el sitio web
@@ -127,7 +128,7 @@ drop view if exists public.propiedades_publicas;
 create view public.propiedades_publicas as
   select id, codigo, titulo, operacion, tipo, comuna, moneda, precio, dormitorios, banos,
          m2_construidos, m2_terreno, estacionamientos, descripcion, tour3d, fotos, estado,
-         destacada, creado_en
+         destacada, creado_en, caracteristicas
   from public.propiedades
   where publicada and estado in ('Disponible', 'Reservada');
 

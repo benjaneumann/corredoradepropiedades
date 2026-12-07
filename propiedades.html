@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207-6" />
-  <script src="config.js?v=20261207-6"></script>
+  <link rel="stylesheet" href="styles.css?v=20261207-7" />
+  <script src="config.js?v=20261207-7"></script>
 </head>
 <body data-page="propiedades">
   <div data-include="header"></div>
@@ -27,19 +27,89 @@
 
     <section class="section section--tight">
       <div class="container">
-        <form class="filters reveal" id="filters" autocomplete="off">
-          <div class="seg" role="group" aria-label="Operación">
-            <label><input type="radio" name="op" value="" checked><span>Todas</span></label>
-            <label><input type="radio" name="op" value="Venta"><span>Comprar</span></label>
-            <label><input type="radio" name="op" value="Arriendo"><span>Arrendar</span></label>
+        <form class="filters reveal" id="filters" autocomplete="off" role="search" aria-label="Filtrar propiedades">
+          <div class="filters__main">
+            <div class="seg" role="group" aria-label="Operación">
+              <label><input type="radio" name="op" value="" checked><span>Todas</span></label>
+              <label><input type="radio" name="op" value="Venta"><span>Comprar</span></label>
+              <label><input type="radio" name="op" value="Arriendo"><span>Arrendar</span></label>
+            </div>
+            <label class="filters__field"><span>Tipo</span><select name="tipo" data-options="tiposPropiedad" data-empty="Todos"></select></label>
+            <label class="filters__field"><span>Comuna</span><select name="comuna" data-options="comunas" data-empty="Todas"></select></label>
+            <label class="filters__field"><span>Dormitorios</span>
+              <select name="dorm"><option value="">Indiferente</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option><option value="5">5 o más</option></select>
+            </label>
+            <button type="button" class="filters__more-btn" data-more-btn aria-expanded="false" aria-controls="filtros-mas">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+              Más filtros <b class="filters__badge" data-more-count></b>
+            </button>
           </div>
-          <label class="filters__field"><span>Tipo</span><select name="tipo" data-options="tiposPropiedad" data-empty="Todas"></select></label>
-          <label class="filters__field"><span>Comuna</span><select name="comuna" data-options="comunas" data-empty="Todas"></select></label>
-          <label class="filters__field"><span>Dormitorios</span>
-            <select name="dorm"><option value="">Indiferente</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
-          </label>
+
+          <div class="filters__more" id="filtros-mas" data-more hidden>
+            <div class="filters__more-head">
+              <h3>Filtros</h3>
+              <button type="button" class="filters__x" data-more-close aria-label="Cerrar filtros">×</button>
+            </div>
+            <div class="filters__more-body">
+              <div class="fgrid">
+                <fieldset class="fgroup">
+                  <legend>Precio</legend>
+                  <div class="frow">
+                    <select name="moneda" aria-label="Moneda"><option value="UF">UF</option><option value="CLP">Pesos ($)</option></select>
+                    <input type="number" name="pmin" min="0" step="any" placeholder="Desde" aria-label="Precio desde">
+                    <input type="number" name="pmax" min="0" step="any" placeholder="Hasta" aria-label="Precio hasta">
+                  </div>
+                  <small class="fhint">Para arriendos, el valor mensual.</small>
+                </fieldset>
+                <fieldset class="fgroup">
+                  <legend>Superficie construida (m²)</legend>
+                  <div class="frow frow--2">
+                    <input type="number" name="m2min" min="0" placeholder="Desde" aria-label="Metros construidos desde">
+                    <input type="number" name="m2max" min="0" placeholder="Hasta" aria-label="Metros construidos hasta">
+                  </div>
+                </fieldset>
+                <fieldset class="fgroup">
+                  <legend>Terreno (m²)</legend>
+                  <input type="number" name="terrmin" min="0" placeholder="Desde" aria-label="Terreno desde">
+                </fieldset>
+                <fieldset class="fgroup">
+                  <legend>Baños y estacionamientos</legend>
+                  <div class="frow frow--2">
+                    <select name="banos" aria-label="Baños"><option value="">Baños</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+                    <select name="estac" aria-label="Estacionamientos"><option value="">Estac.</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select>
+                  </div>
+                </fieldset>
+                <fieldset class="fgroup">
+                  <legend>Palabra clave</legend>
+                  <input type="search" name="q" placeholder="Ej: vista, condominio, código" aria-label="Palabra clave">
+                </fieldset>
+                <fieldset class="fgroup">
+                  <legend>Recorrido virtual</legend>
+                  <label class="car car--wide"><input type="checkbox" name="tour" value="1"><span>Solo con tour 3D</span></label>
+                </fieldset>
+              </div>
+              <div data-car-groups></div>
+            </div>
+            <div class="filters__more-foot">
+              <button type="button" class="btn btn--line-dark" data-clear>Limpiar todo</button>
+              <button type="button" class="btn btn--dark" data-apply>Ver propiedades</button>
+            </div>
+          </div>
         </form>
-        <div class="results-bar"><p data-count></p><p class="note-ejemplo" data-ejemplo hidden>Propiedades de ejemplo para mostrar el diseño.</p></div>
+
+        <div class="results-bar">
+          <p data-count></p>
+          <label class="sort"><span>Ordenar por</span>
+            <select name="orden" form="filters">
+              <option value="reciente">Más recientes</option>
+              <option value="precio_asc">Menor precio</option>
+              <option value="precio_desc">Mayor precio</option>
+              <option value="m2_desc">Mayor superficie</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-filters" data-active></div>
+        <p class="note-ejemplo" data-ejemplo hidden>Propiedades de ejemplo para mostrar el diseño.</p>
         <div class="grid grid--props" data-props data-filter></div>
         <div class="empty" data-empty-state hidden>
           <h3>No encontramos propiedades con esos filtros</h3>
@@ -53,6 +123,6 @@
   </main>
 
   <div data-include="footer"></div>
-  <script src="app.js?v=20261207-6"></script>
+  <script src="app.js?v=20261207-7"></script>
 </body>
 </html>

@@ -91,20 +91,35 @@
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const cols = "id,codigo,titulo,operacion,tipo,comuna,moneda,precio,dormitorios,banos,m2_construidos,m2_terreno,estacionamientos,descripcion,tour3d,fotos,estado,destacada";
-      const res = await fetch(`${S.supabase.url.replace(/\/$/, "")}/rest/v1/propiedades_publicas?select=${cols}&order=destacada.desc,creado_en.desc`,
+      const base = "id,codigo,titulo,operacion,tipo,comuna,moneda,precio,dormitorios,banos,m2_construidos,m2_terreno,estacionamientos,descripcion,tour3d,fotos,estado,destacada,creado_en";
+      const pedir = (cols) => fetch(`${S.supabase.url.replace(/\/$/, "")}/rest/v1/propiedades_publicas?select=${cols}&order=destacada.desc,creado_en.desc`,
         { headers: { apikey: S.supabase.clave }, signal: ctrl.signal });
+      // Con "caracteristicas" (piscina, quincho, etc.). Si la base aún no tiene esa columna, se pide sin ella.
+      let res = await pedir(base + ",caracteristicas");
+      if (!res.ok) res = await pedir(base);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const nf = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
       S.propiedades = (await res.json()).map((p) => ({
         id: p.codigo || p.id, titulo: p.titulo, operacion: p.operacion, tipo: p.tipo, comuna: p.comuna,
         precio: p.precio == null ? "Consultar" : `${p.moneda === "UF" ? "UF " : "$"}${nf.format(p.precio)}${p.operacion === "Arriendo" ? " / mes" : ""}`,
+        precioNum: p.precio == null ? null : Number(p.precio), moneda: p.moneda,
         dormitorios: p.dormitorios, banos: p.banos, m2Construidos: p.m2_construidos, m2Terreno: p.m2_terreno, estacionamientos: p.estacionamientos,
-        descripcion: p.descripcion || "", tour3d: p.tour3d || "", fotos: p.fotos?.length ? p.fotos : [FALLBACK], estado: p.estado
+        descripcion: p.descripcion || "", tour3d: p.tour3d || "", fotos: p.fotos?.length ? p.fotos : [FALLBACK], estado: p.estado,
+        caracteristicas: p.caracteristicas || [], creado: p.creado_en
       }));
     } catch (err) { console.warn("No se pudieron cargar las propiedades:", err); }
     clearTimeout(timer);
   }
+  /* Precio numérico de las propiedades de ejemplo (se lee del texto "UF 9.800" o "$700.000 / mes") */
+  S.propiedades.forEach((p, i) => {
+    p.caracteristicas = p.caracteristicas || [];
+    if (p.creado == null) p.creado = S.propiedades.length - i;
+    if (p.precioNum === undefined) {
+      const num = parseFloat(String(p.precio).replace(/[^\d,]/g, "").replace(",", "."));
+      p.precioNum = isNaN(num) ? null : num;
+      p.moneda = /UF/i.test(p.precio) ? "UF" : "CLP";
+    }
+  });
   if (S.ejemplo) $$("[data-ejemplo]").forEach((el) => (el.hidden = false));
 
   const heroImg = $("[data-hero-img]");
@@ -143,23 +158,127 @@
         : `<p class="props-empty">Muy pronto publicaremos nuevas propiedades. <a class="link-arrow" href="contacto.html?interes=buscar">Cuéntanos qué buscas</a></p>`;
       return;
     }
+    /* ---------- Filtros completos de la página de propiedades ---------- */
     const form = $("#filters");
+    const nfx = new Intl.NumberFormat("es-CL");
+    const more = $("[data-more]");
+    const CAR = Object.fromEntries((S.caracteristicas || []).flatMap((g) => g.items));
+    // Casillas de características (piscina, quincho, etc.)
+    $("[data-car-groups]").innerHTML = (S.caracteristicas || []).map((g) => `
+      <fieldset class="fgroup fgroup--car"><legend>${esc(g.grupo)}</legend><div class="cars">
+        ${g.items.map(([k, t]) => `<label class="car"><input type="checkbox" name="c" value="${esc(k)}"><span>${esc(t)}</span></label>`).join("")}
+      </div></fieldset>`).join("");
+
+    // Valor de la UF para comparar precios en UF y en pesos (se intenta obtener el del día)
+    let valorUF = S.valorUF || 40000;
+    fetch("https://mindicador.cl/api/uf").then((r) => r.json()).then((d) => { const v = d?.serie?.[0]?.valor; if (v) { valorUF = v; render(); } }).catch(() => {});
+    const enMoneda = (p, mon) => p.precioNum == null ? null : p.moneda === mon ? p.precioNum : mon === "UF" ? p.precioNum / valorUF : p.precioNum * valorUF;
+
+    // Valores iniciales desde la dirección (buscador de la portada o enlace compartido)
     const opMap = { comprar: "Venta", arrendar: "Arriendo", Venta: "Venta", Arriendo: "Arriendo" };
-    const op = opMap[params.get("op")] || "";
-    form.querySelector(`[name="op"][value="${op}"]`).checked = true;
-    ["tipo", "comuna", "dorm"].forEach((k) => { if (params.get(k)) form[k].value = params.get(k); });
-    const render = () => {
-      const f = Object.fromEntries(new FormData(form));
-      const list = S.propiedades.filter((p) => (!f.op || p.operacion === f.op) && (!f.tipo || p.tipo === f.tipo) &&
-        (!f.comuna || p.comuna === f.comuna) && (!f.dorm || (p.dormitorios || 0) >= +f.dorm));
-      grid.innerHTML = list.map(propCard).join("");
-      $("[data-count]").textContent = `${list.length} ${list.length === 1 ? "propiedad" : "propiedades"}`;
-      $("[data-empty-state]").hidden = list.length > 0;
-      const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
-      history.replaceState(null, "", q.toString() ? `?${q}` : location.pathname);
-      observeReveals(grid);
+    form.querySelector(`[name="op"][value="${opMap[params.get("op")] || ""}"]`).checked = true;
+    ["tipo", "comuna", "dorm", "banos", "estac", "moneda", "pmin", "pmax", "m2min", "m2max", "terrmin", "q", "orden"].forEach((k) => {
+      if (params.get(k) && form[k]) form[k].value = params.get(k);
+    });
+    if (params.get("tour")) form.tour.checked = true;
+    (params.get("c") || "").split(",").filter(Boolean).forEach((k) => { const el = form.querySelector(`[name="c"][value="${CSS.escape(k)}"]`); if (el) el.checked = true; });
+
+    const leerFiltros = () => {
+      const fd = new FormData(form);
+      const f = Object.fromEntries([...fd.entries()].filter(([k]) => k !== "c"));
+      f.c = fd.getAll("c");
+      return f;
     };
+    const etiquetas = {
+      tipo: (v) => v, comuna: (v) => v, dorm: (v) => `${v}+ dorm.`, banos: (v) => `${v}+ baños`, estac: (v) => `${v}+ estac.`,
+      pmin: (v, f) => `Desde ${f.moneda === "UF" ? "UF " : "$"}${nfx.format(v)}`, pmax: (v, f) => `Hasta ${f.moneda === "UF" ? "UF " : "$"}${nfx.format(v)}`,
+      m2min: (v) => `Desde ${v} m² const.`, m2max: (v) => `Hasta ${v} m² const.`, terrmin: (v) => `Terreno desde ${v} m²`,
+      tour: () => "Con tour 3D", q: (v) => `"${v}"`
+    };
+    const AVANZADOS = ["banos", "estac", "pmin", "pmax", "m2min", "m2max", "terrmin", "tour", "q"];
+
+    function render() {
+      const f = leerFiltros();
+      const txt = (f.q || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      let list = S.propiedades.filter((p) => {
+        if (f.op && p.operacion !== f.op) return false;
+        if (f.tipo && p.tipo !== f.tipo) return false;
+        if (f.comuna && p.comuna !== f.comuna) return false;
+        if (f.dorm && (p.dormitorios || 0) < +f.dorm) return false;
+        if (f.banos && (p.banos || 0) < +f.banos) return false;
+        if (f.estac && (p.estacionamientos || 0) < +f.estac) return false;
+        if (f.m2min && (p.m2Construidos || 0) < +f.m2min) return false;
+        if (f.m2max && (p.m2Construidos == null || p.m2Construidos > +f.m2max)) return false;
+        if (f.terrmin && (p.m2Terreno || 0) < +f.terrmin) return false;
+        if (f.tour && !p.tour3d) return false;
+        if (f.pmin || f.pmax) {
+          const v = enMoneda(p, f.moneda || "UF");
+          if (v == null || (f.pmin && v < +f.pmin) || (f.pmax && v > +f.pmax)) return false;
+        }
+        if (f.c.length && !f.c.every((k) => p.caracteristicas.includes(k))) return false;
+        if (txt && !norm(`${p.titulo} ${p.descripcion} ${p.id} ${p.comuna} ${p.tipo}`).includes(txt)) return false;
+        return true;
+      });
+      const clp = (p) => enMoneda(p, "CLP") ?? Infinity;
+      const orden = {
+        reciente: (a, b) => (b.creado > a.creado ? 1 : b.creado < a.creado ? -1 : 0),
+        precio_asc: (a, b) => clp(a) - clp(b),
+        precio_desc: (a, b) => (enMoneda(b, "CLP") ?? -1) - (enMoneda(a, "CLP") ?? -1),
+        m2_desc: (a, b) => (b.m2Construidos || 0) - (a.m2Construidos || 0)
+      }[f.orden];
+      if (orden) list = [...list].sort(orden);
+
+      grid.innerHTML = list.map(propCard).join("");
+      const n = list.length;
+      $("[data-count]").textContent = `${n} ${n === 1 ? "propiedad encontrada" : "propiedades encontradas"}`;
+      $("[data-apply]").textContent = n ? `Ver ${n} ${n === 1 ? "propiedad" : "propiedades"}` : "Sin resultados";
+      $("[data-empty-state]").hidden = n > 0;
+
+      // Etiquetas de filtros activos (se pueden quitar una por una)
+      const chips = [];
+      Object.entries(etiquetas).forEach(([k, fn]) => { if (f[k]) chips.push([k, fn(f[k], f)]); });
+      f.c.forEach((k) => chips.push([`c:${k}`, CAR[k] || k]));
+      $("[data-active]").innerHTML = chips.length ? chips.map(([k, t]) => `<button type="button" class="fchip" data-remove="${esc(k)}">${esc(t)}<span aria-hidden="true">×</span></button>`).join("") +
+        `<button type="button" class="fchip fchip--clear" data-clear>Limpiar filtros</button>` : "";
+      const nAdv = AVANZADOS.filter((k) => f[k]).length + f.c.length;
+      $("[data-more-count]").textContent = nAdv ? nAdv : "";
+
+      // Dirección compartible con los filtros
+      const q = new URLSearchParams();
+      Object.entries(f).forEach(([k, v]) => { if (k === "c") { if (v.length) q.set("c", v.join(",")); } else if (v && !(k === "moneda" && !f.pmin && !f.pmax) && !(k === "orden" && v === "reciente")) q.set(k, v); });
+      history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
+      observeReveals(grid);
+    }
+
+    const abrirMas = (open) => {
+      more.hidden = !open;
+      $("[data-more-btn]").setAttribute("aria-expanded", open);
+      document.body.classList.toggle("filters-open", open && matchMedia("(max-width: 760px)").matches);
+    };
+    $("[data-more-btn]").addEventListener("click", () => abrirMas(more.hidden));
+    $$("[data-more-close]").forEach((b) => b.addEventListener("click", () => abrirMas(false)));
+    $("[data-apply]").addEventListener("click", () => { abrirMas(false); $(".results-bar").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    form.addEventListener("submit", (e) => e.preventDefault());
     form.addEventListener("change", render);
+    $('[name="orden"]').addEventListener("change", render);
+    let tq; form.addEventListener("input", (e) => { if (e.target.matches("input[type=text], input[type=number], input[type=search]")) { clearTimeout(tq); tq = setTimeout(render, 250); } });
+    document.addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-remove]");
+      if (rm) {
+        const k = rm.dataset.remove;
+        if (k.startsWith("c:")) form.querySelector(`[name="c"][value="${CSS.escape(k.slice(2))}"]`).checked = false;
+        else if (k === "tour") form.tour.checked = false;
+        else form[k].value = "";
+        render();
+      }
+      if (e.target.closest("[data-clear]")) {
+        form.reset();
+        form.querySelector('[name="op"][value=""]').checked = true;
+        render();
+      }
+    });
+    if (params.get("mas")) abrirMas(true);
     render();
   });
 
@@ -275,6 +394,10 @@
     p.estacionamientos && ["estac", p.estacionamientos, p.estacionamientos === 1 ? "Estacionamiento" : "Estacionamientos"]
   ].filter(Boolean);
 
+  const CARS = Object.fromEntries((S.caracteristicas || []).flatMap((g) => g.items));
+  const carsFicha = (p) => p.caracteristicas?.length
+    ? `<section class="ficha__sec"><h3>Características</h3><ul class="ficha__cars">${p.caracteristicas.filter((k) => CARS[k]).map((k) => `<li>${esc(CARS[k])}</li>`).join("")}</ul></section>` : "";
+
   function openProp(id, { push = true } = {}) {
     const p = S.propiedades.find((x) => String(x.id) === String(id));
     if (!p) return;
@@ -321,6 +444,7 @@
             <section class="ficha__sec"><h3>Descripción</h3>${descr}</section>
             ${p.tour3d ? `<button class="ficha__tourcta" data-view="tour"><span>3D</span><div><strong>Recorre esta propiedad en 3D</strong><small>Muévete por cada ambiente desde tu pantalla</small></div></button>`
               : `<div class="ficha__tourcta is-soon"><span>3D</span><div><strong>Tour 3D próximamente</strong><small>Esta propiedad está en proceso de escaneo.</small></div></div>`}
+            ${carsFicha(p)}
             <section class="ficha__sec"><h3>Detalles</h3><dl class="ficha__dl">${detalles}</dl></section>
           </div>
 

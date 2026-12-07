@@ -43,3 +43,13 @@ En Supabase: **Authentication → Users**, busca el correo y elimínalo (se borr
 ## A tener en cuenta
 - El plan gratuito de Supabase pausa el proyecto si pasa una semana sin ninguna actividad; se reactiva desde el panel de Supabase con un clic.
 - Las fotos se reducen automáticamente a 1.800 px antes de subirlas (plan gratuito: 1 GB de almacenamiento).
+
+## Actualizaciones de la base de datos
+Cuando se agregan funciones nuevas puede ser necesario ejecutar una migración **una sola vez** en **SQL Editor → New query** (pegar el archivo completo y presionar **Run**; no borra datos):
+
+| Archivo | Para qué sirve |
+|---|---|
+| `supabase/migracion-02-caracteristicas.sql` | Equipamiento de las propiedades (piscina, quincho, aire acondicionado, etc.) que se usa en los filtros del sitio. |
+
+Hasta que se ejecute, el sitio sigue funcionando pero los filtros de equipamiento no encuentran propiedades reales, y el portal avisa si intentas guardar equipamiento.
+La lista de equipamiento se edita en `config.js` (`caracteristicas`).

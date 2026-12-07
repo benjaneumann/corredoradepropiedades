@@ -42,6 +42,30 @@ window.SITE = {
 
   tiposPropiedad: ["Casa", "Departamento", "Terreno", "Oficina o local", "Bodega o galpón"],
 
+  /* Características que se pueden filtrar en Propiedades y marcar en el portal.
+     [clave, texto]. La clave se guarda en la base de datos: no la cambies una vez usada.
+     Puedes agregar nuevas al final de cada grupo. */
+  caracteristicas: [
+    { grupo: "Exterior", items: [
+      ["piscina", "Piscina"], ["quincho", "Quincho"], ["jardin", "Jardín"], ["terraza", "Terraza o balcón"],
+      ["bodega", "Bodega"], ["estacionamiento_techado", "Estacionamiento techado"] ] },
+    { grupo: "Interior", items: [
+      ["aire_acondicionado", "Aire acondicionado"], ["calefaccion", "Calefacción central"], ["chimenea", "Chimenea o estufa a leña"],
+      ["cocina_equipada", "Cocina equipada"], ["amoblado", "Amoblado"], ["walk_in_closet", "Walk-in closet"],
+      ["logia", "Logia"], ["escritorio", "Escritorio u oficina"] ] },
+    { grupo: "Edificio o condominio", items: [
+      ["ascensor", "Ascensor"], ["conserjeria", "Conserjería 24 horas"], ["condominio_cerrado", "Condominio cerrado"],
+      ["gimnasio", "Gimnasio"], ["areas_verdes", "Áreas verdes"], ["juegos_infantiles", "Juegos infantiles"], ["sala_eventos", "Sala de eventos"] ] },
+    { grupo: "Seguridad y eficiencia", items: [
+      ["alarma", "Alarma"], ["porton_electrico", "Portón eléctrico"], ["paneles_solares", "Paneles solares"], ["termopanel", "Ventanas termopanel"] ] },
+    { grupo: "Otros", items: [
+      ["mascotas", "Acepta mascotas"], ["vista", "Vista panorámica"], ["acceso_camiones", "Acceso para camiones"] ] }
+  ],
+
+  /* Valor de la UF de respaldo, solo para comparar precios en UF y pesos en los filtros.
+     El sitio intenta obtener el valor del día automáticamente. */
+  valorUF: 40000,
+
   /* Servicios. "estado" = "proximamente" muestra la etiqueta Próximamente */
   servicios: [
     { id: "venta", grupo: "Corretaje", titulo: "Corretaje de compraventa",
@@ -105,6 +129,7 @@ window.SITE = {
       precio: "UF 9.800", dormitorios: 4, banos: 3, m2Construidos: 190, m2Terreno: 420, estacionamientos: 2,
       descripcion: "Casa de dos pisos con jardín, terraza y quincho. Incluye informe técnico preliminar del estado de la propiedad.",
       tour3d: "https://my.matterport.com/show/?m=SxQL3iGyoDo",
+      caracteristicas: ["piscina", "quincho", "jardin", "terraza", "calefaccion", "chimenea", "cocina_equipada", "alarma", "porton_electrico"],
       fotos: [
         "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80",
         "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80",
@@ -117,6 +142,7 @@ window.SITE = {
       operacion: "Arriendo", tipo: "Departamento", comuna: "Concepción",
       precio: "$700.000 / mes", dormitorios: 2, banos: 2, m2Construidos: 70, m2Terreno: null, estacionamientos: 1,
       descripcion: "Departamento en piso alto con terraza, cocina integrada y bodega. Cercano a universidades y servicios.",
+      caracteristicas: ["terraza", "bodega", "aire_acondicionado", "logia", "ascensor", "conserjeria", "gimnasio", "termopanel", "vista", "mascotas"],
       tour3d: "",
       fotos: [
         "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1400&q=80",
@@ -129,6 +155,7 @@ window.SITE = {
       operacion: "Venta", tipo: "Casa", comuna: "Chiguayante",
       precio: "UF 5.400", dormitorios: 3, banos: 1, m2Construidos: 115, m2Terreno: 360, estacionamientos: 2,
       descripcion: "Ideal para ampliar. Junto con la visita entregamos una estimación preliminar de costos de remodelación y ampliación.",
+      caracteristicas: ["jardin", "bodega", "chimenea"],
       tour3d: "",
       fotos: [
         "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1400&q=80",
@@ -140,6 +167,7 @@ window.SITE = {
       operacion: "Arriendo", tipo: "Bodega o galpón", comuna: "Talcahuano",
       precio: "UF 85 / mes", dormitorios: null, banos: 1, m2Construidos: 600, m2Terreno: 1200, estacionamientos: 4,
       descripcion: "Galpón de estructura metálica con oficina, patio de maniobras y cercanía a puerto y rutas principales.",
+      caracteristicas: ["acceso_camiones", "alarma", "porton_electrico", "escritorio"],
       tour3d: "",
       fotos: [
         "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",

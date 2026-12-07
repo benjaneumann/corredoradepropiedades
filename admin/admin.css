@@ -176,3 +176,9 @@ body.no-scroll { overflow: hidden; }
   .form__grid, .form__grid--3 { grid-template-columns: 1fr; }
   .topbar__actions .btn { padding: .5rem .8rem; font-size: .8rem; }
 }
+
+/* Equipamiento (características) */
+.cars-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem 1.4rem; margin-bottom: 1rem; }
+.cars-admin fieldset { border: 0; display: grid; gap: .45rem; align-content: start; }
+.cars-admin legend { font: 700 .72rem var(--head); text-transform: uppercase; letter-spacing: .12em; color: var(--dorado); margin-bottom: .4rem; }
+.cars-admin .check { font-size: .88rem; }
