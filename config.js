@@ -98,8 +98,8 @@ window.SITE = {
 
   nosotros: {
     resumen: "NEUMANN Gestión Inmobiliaria nace en Concepción para resolver de forma integral las necesidades de propietarios, compradores, inversionistas y arrendatarios. Trabajamos como un servicio boutique: pocas propiedades, atención personalizada y respaldo técnico en cada etapa.",
-    mision: "[REEMPLAZAR] Misión de la empresa (pendiente de definir).",
-    vision: "[REEMPLAZAR] Visión de la empresa (pendiente de definir).",
+    mision: "Entregar soluciones inmobiliarias integrales de excelencia, incorporando experiencia profesional, conocimiento técnico e innovación tecnológica, para proteger y potenciar el patrimonio de nuestros clientes, generando valor, seguridad y confianza en cada etapa del negocio inmobiliario.",
+    vision: "Ser una empresa referente en el mercado inmobiliario nacional, reconocida por su excelencia profesional, integridad, innovación y capacidad de generar valor sostenible, consolidando una marca de prestigio y confianza que trascienda generaciones.",
     valores: ["Confianza", "Respaldo técnico", "Atención personalizada", "Continuidad"]
   },
 

@@ -8,7 +8,7 @@ Todo el contenido está en **`config.js`**:
 - **marca y colores** (azul `#0b1b33` y dorado `#b8902f`, tomados del logo)
 - **contacto**: teléfono, WhatsApp, correo, horario y redes
 - **comunas**, **tipos de propiedad** y **servicios** (los servicios con `estado: "proximamente"` muestran esa etiqueta)
-- **respaldo técnico**, **nosotros** (misión y visión pendientes)
+- **respaldo técnico**, **nosotros** (resumen, misión, visión y valores)
 - **supabase**: conexión con el portal de administración (ver `admin/LEEME.md`)
 - **propiedades**: ejemplos que se muestran solo mientras el portal no esté conectado
 
