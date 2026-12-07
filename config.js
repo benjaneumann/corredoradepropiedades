@@ -89,8 +89,8 @@ window.SITE = {
      url: "Project URL" · clave: "Publishable key" (sb_publishable_...) o "anon key".
      Ambas son públicas por diseño. NUNCA pongas aquí la "secret key" ni la "service_role". */
   supabase: {
-    url: "",   // [REEMPLAZAR] ej: https://abcdefghijk.supabase.co
-    clave: ""  // [REEMPLAZAR] ej: sb_publishable_xxxxxxxx
+    url: "https://rbkikidtdzgeyavhngse.supabase.co",
+    clave: "sb_publishable_4DijB2xDLVPw5oqRL2cQYg_EBKJJ_V-"
   },
 
   /* ---------- Propiedades ----------
