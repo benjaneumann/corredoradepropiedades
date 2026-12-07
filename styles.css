@@ -633,3 +633,10 @@ body.filters-open .wa-float { display: none; }
 .nav a.btn.is-current:hover::after { transform: none; }
 .nav a.btn.is-current { color: var(--azul); box-shadow: 0 0 0 3px rgba(212,176,98,.35); }
 .nav a.btn.is-current:hover { color: #fff; }
+
+/* Celular: la barra con precio y WhatsApp queda siempre visible al fondo de la ficha */
+@media (max-width: 760px) {
+  .modal__panel { animation: fade .3s both; }
+  .ficha { padding-bottom: 0; }
+  .ficha__bar { order: 4; position: sticky; bottom: 0; left: auto; right: auto; margin-top: 1.5rem; }
+}
